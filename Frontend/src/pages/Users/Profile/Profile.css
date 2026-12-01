@@ -1,0 +1,9 @@
+.profile-user {
+    width: 100%;
+}
+
+.profile-container {
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+}

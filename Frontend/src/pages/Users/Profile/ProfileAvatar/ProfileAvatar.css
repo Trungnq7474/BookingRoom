@@ -1,0 +1,58 @@
+.profile-avatar {
+    background: white;
+    border: 1px solid #e8eeee;
+    border-radius: 12px;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 300px;
+}
+
+.profile-avatar-icon {
+    width: 110px;
+    height: 110px;
+    background: #e6f5f5;
+    color: #078b8e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.profile-avatar h2 {
+    color: #055a5b;
+    margin: 0 0 15px;
+}
+
+.profile-avatar p {
+    color: #078b8e;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.profile-logout-button {
+    width: 100%;
+    margin-top: 40px;
+    padding: 12px;
+    background: #078b8e;;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.profile-logout-button i {
+    margin-right: 8px;
+}
+
+.profile-logout-button:hover {
+    background: #ed1c31;
+    transform: translateY(-2px);
+}

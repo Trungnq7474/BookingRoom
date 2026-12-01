@@ -1,4 +1,5 @@
 const db = require("../config/database.js");
+const jwt = require("jsonwebtoken");
 
 const login = async (req, res) => {
     try {
@@ -17,9 +18,23 @@ const login = async (req, res) => {
             });
         }
 
+        const user = result[0];
+
+        const token = jwt.sign(
+            { user_id: user.user_id },
+            process.env.JWT_SECRET,
+            { expiresIn: "1d" }
+        );
+
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: false,
+            maxAge: 24 * 60 * 60 * 1000
+        });
+
         res.json({
             message: "Đăng nhập thành công!",
-            user: result[0]
+            user: user
         })
     }
 
@@ -97,4 +112,32 @@ const deleteUser = async (req, res) => {
     }
 };
 
-module.exports = { login, getUser, addUser, editUser, deleteUser };
+const getProfile = async (req, res) => {
+    try {
+        const [result] = await db.promise().query(
+            `SELECT user_id, user_code, full_name, email, phone, role
+            FROM users
+            WHERE user_id = ?`,
+            [req.user_id]
+        );
+
+        res.json(result[0]);
+
+    }
+    catch (err) {
+        res.send(err.message);
+    }
+};
+
+const logout = (req, res) => {
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: false
+    });
+
+    res.json({
+        message: "Đăng Xuất Thành Công!"
+    });
+};
+
+module.exports = { login, getUser, addUser, editUser, deleteUser, getProfile, logout };

@@ -14,7 +14,7 @@ function MainLayoutAdmin({ children }) {
                 
             </main>
         </div>
-    );
+    )
 }
 
 export default MainLayoutAdmin;

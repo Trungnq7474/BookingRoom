@@ -1,0 +1,17 @@
+.page-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.page-title h1 {
+    color: #078b8e;
+}
+
+.page-title p {
+    color: #777;
+    font-size: 17px;
+}

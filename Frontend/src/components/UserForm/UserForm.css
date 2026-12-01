@@ -1,0 +1,135 @@
+.user-form-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #e8eeee;
+    border-radius: 12px;
+}
+
+.user-form-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 20px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #edf0f0;
+}
+
+.user-form-header i {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e6f5f5;
+    color: #078b8e;
+    border-radius: 8px;
+    font-size: 30px;
+}
+
+.user-form-header h2 {
+    color: #078b8e;
+}
+
+.user-form {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.user-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.user-form-group label {
+    color: #078b8e;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.user-form-group input,
+.user-form-group select,
+.user-form-group textarea {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #dce5e5;
+    border-radius: 7px;
+    background: white;
+    color: #078b8e;
+    font-size: 17px;
+    outline: none;
+    box-sizing: border-box;
+    resize: none;
+}
+
+.user-form-group textarea {
+    border: 1px dashed #cfd0d0;
+}
+
+.user-form-group input:focus,
+.user-form-group select:focus,
+.user-form-group textarea:focus {
+    border-color: #078b8e;
+    box-shadow: 0 0 0 3px #078b8e15;
+}
+
+.user-form-group textarea::placeholder {
+    color: #078b8e;
+}
+
+.user-form-full {
+    grid-column: 1 / -1;
+    color: #777;
+    font-weight: bold;
+}
+
+.user-form-group input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(39%) sepia(75%) saturate(600%) hue-rotate(135deg);
+}
+
+.user-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #edf0f0;
+}
+
+.user-form-actions button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.user-form-actions button i {
+    margin-right: 8px;
+}
+
+.user-form-reset {
+    background: #e6f5f5;
+    color: #078b8e;
+}
+
+.user-form-submit {
+    background: #078b8e;
+    color: white;
+}
+
+.user-form-reset:hover {
+    background: #ccebea;
+    transform: translateY(-2px);
+}
+
+.user-form-submit:hover {
+    background: #056f72;
+    transform: translateY(-2px);
+}

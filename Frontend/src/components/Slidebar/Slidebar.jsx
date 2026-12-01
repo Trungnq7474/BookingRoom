@@ -11,10 +11,9 @@ function Slidebar() {
     const navigate = useNavigate();
     const { isOpen, setIsOpen } = useOpen();
 
-    const handleLogout = () => {
-        logout();
+    const handleLogout = async () => {
+        await logout();
         navigate("/");
-        
     };
 
     return (

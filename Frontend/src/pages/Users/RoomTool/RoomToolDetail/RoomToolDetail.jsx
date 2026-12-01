@@ -1,0 +1,66 @@
+import DetailPage from "../../../../components/DetailPage/DetailPage.jsx";
+import commonImages from "../../../../utils/commonImages.js";
+
+function RoomToolDetail({ item, type, onClose }) {
+
+    const isRoom = type === "room";
+
+    return (
+        <DetailPage
+            image={
+                item?.image?.startsWith("/uploads/")
+                    ? `http://localhost:5000${item.image}`
+                    : commonImages[item.image]
+            }
+            name={isRoom ? item?.roomname : item?.toolname}
+            status={item?.status}
+            statusIcon={item?.status === "Hoạt Động"
+                ? "fa-solid fa-square-check"
+                : "fa-solid fa-wrench"}
+            statusClass={item?.status === "Hoạt Động"
+                ? "active"
+                : "maintenance"}
+            onClose={onClose}
+        >
+
+            <div className="detail-page-information-item">
+                <i className="fa-solid fa-file-lines"></i>
+                <div>
+                    <label>Mô Tả:</label>
+                    <p>{item?.description}</p>
+                </div>
+            </div>
+
+            <div className="detail-page-information-item">
+                <i className="fa-solid fa-location-dot"></i>
+                <div>
+                    <label>Vị Trí:</label>
+                    <p>
+                        {item?.roomname} - {item?.location} - {item?.floor}
+                    </p>
+                </div>
+            </div>
+
+            {isRoom ? (
+                <div className="detail-page-information-item">
+                    <i className="fa-solid fa-desktop"></i>
+                    <div>
+                        <label>Sức Chứa:</label>
+                        <p>{item?.capacity} máy</p>
+                    </div>
+                </div>
+            ) : (
+                <div className="detail-page-information-item">
+                    <i className="fa-solid fa-layer-group"></i>
+                    <div>
+                        <label>Thiết Bị:</label>
+                        <p>{item?.tooltype}</p>
+                    </div>
+                </div>
+            )}
+
+        </DetailPage>
+    );
+}
+
+export default RoomToolDetail;

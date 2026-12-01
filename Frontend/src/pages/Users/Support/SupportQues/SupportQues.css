@@ -1,0 +1,21 @@
+.support-question {
+    padding: 17px 0;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.support-question:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.support-question h3 {
+    color: #055a5b;
+    margin: 0 0 8px;
+}
+
+.support-question p {
+    font-size: 17px;
+    color: #777;
+    line-height: 1.6;
+    margin: 0;
+}

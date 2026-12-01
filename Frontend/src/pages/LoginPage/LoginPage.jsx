@@ -17,12 +17,11 @@ function LoginPage() {
             if (res.user.role === "Admin") {
                 navigate("/admin");
             }
-            else if (res.user.role === "Sinh Viên") {
-                navigate("/student");
+            
+            else if (res.user.role === "Sinh Viên" || res.user.role === "Giảng Viên") {
+                navigate("/user");
             }
-            else if (res.user.role === "Giảng Viên") {
-                navigate("/teacher");
-            }
+    
             else if (res.user.role === "Nhân Viên Kỹ Thuật") {
                 navigate("/technician");
             }
