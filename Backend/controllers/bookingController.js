@@ -59,7 +59,46 @@ const getBooking = async (req, res) => {
     }
 
     catch (err) {
-        res.send(err.message)
+        res.send(err.message);
+    }
+};
+
+const addBooking = async (req, res) => {
+    try {
+        const { user_id, room_id, tool_id, type, start_time, end_time, student_count, purpose } = req.body;
+
+        let image = "";
+
+        if(type === "Thiết Bị") {
+            const [result] = await db.promise().query(
+                `SELECT image FROM tools WHERE tool_id = ?`,
+                [tool_id]
+            );
+
+            image = result[0].image;
+        }
+
+        else {
+            const [result] = await db.promise().query(
+                "SELECT image FROM rooms WHERE room_id = ?",
+                [room_id]
+            );
+
+            image = result[0].image;
+        }
+
+        await db.promise().query(
+            `INSERT INTO bookings
+            (user_id, room_id, tool_id, type, image,start_time, end_time, student_count, purpose, status)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [user_id, room_id, tool_id, type, image, start_time, end_time, student_count, purpose, "Chờ Duyệt"]
+        );
+
+        res.json({ message: "Đăng Ký Thành Công !" });
+    }
+
+    catch (err) {
+        res.send(err.message);
     }
 };
 
@@ -119,4 +158,4 @@ const rejectBooking = async (req, res) => {
     }
 };
 
-module.exports = { getBooking, deleteBooking, approveBooking, rejectBooking };
+module.exports = { getBooking, addBooking, deleteBooking, approveBooking, rejectBooking };
