@@ -41,7 +41,7 @@ function ManagerProblem() {
                         );
 
                         if(confirmDelete) {
-                            deleteIncidents(item.incident_code);
+                            deleteIncidents(item.incident_id);
                         }
                     }}
                     onAssign={(incident_id, employment) => {

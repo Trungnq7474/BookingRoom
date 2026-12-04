@@ -114,19 +114,9 @@
     margin-right: 8px;
 }
 
-.user-form-reset {
-    background: #e6f5f5;
-    color: #078b8e;
-}
-
 .user-form-submit {
     background: #078b8e;
     color: white;
-}
-
-.user-form-reset:hover {
-    background: #ccebea;
-    transform: translateY(-2px);
 }
 
 .user-form-submit:hover {

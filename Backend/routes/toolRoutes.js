@@ -4,7 +4,6 @@ const multer = require("multer");
 const path = require("path");
 
 const { getTool, addTool, editTool, deleteTools } = require("../controllers/toolController.js");
-const { route } = require("./userRoutes.js");
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {

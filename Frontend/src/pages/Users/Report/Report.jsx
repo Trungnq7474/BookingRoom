@@ -1,56 +1,148 @@
+import { useContext } from "react";
+import { AuthContext } from "../../../contexts/AuthContext.js";
 import PageTitle from "../../../components/PageTitle/PageTitle.jsx";
 import UserForm from "../../../components/UserForm/UserForm.jsx";
+import useRooms from "../../../hooks/useRooms.js";
+import useTools from "../../../hooks/useTools.js";
+import useReport from "../../../hooks/useReport.js";
 
 function Report() {
+    const { user } = useContext(AuthContext);
+    const { rooms } = useRooms();
+    const { tools } = useTools();
+
+    const {
+        type,
+        setType,
+        selectedRoom,
+        setSelectedRoom,
+        selectedTool,
+        setSelectedTool,
+        description,
+        setDescription,
+        image,
+        setImage,
+        addReports
+    } = useReport();
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        const formData = new FormData();
+
+        formData.append("user_id", user.user_id);
+        formData.append("room_id", selectedRoom);
+        formData.append("tool_id", selectedTool);
+        formData.append("description", description);
+
+        if (image) {
+            formData.append("image", image);
+        }
+
+        addReports(formData);
+    };
+
     return (
         <div className="report-user">
-
             <PageTitle
                 title="Báo Cáo Sự Cố"
-                description="Thông báo thiết bị gặp sự cố để được hỗ trợ."
+                description="Thông báo phòng hoặc thiết bị gặp sự cố để được hỗ trợ."
             />
 
             <UserForm
                 title="Thông Tin Sự Cố"
                 icon="fa-solid fa-triangle-exclamation"
                 buttonText="Gửi Báo Cáo"
+                onSubmit={handleSubmit}
             >
-
                 <div className="user-form-group">
-                    <label>Phòng Đặt Thiết Bị</label>
-                    <select defaultValue="">
-                        <option value="" disabled>-- Chọn phòng --</option>
-                        <option>Phòng Máy H003</option>
-                        <option>Phòng Máy H005</option>
-                        <option>Phòng Thư Viện</option>
+                    <label>Loại Sự Cố</label>
+                    <select
+                        value={type}
+                        onChange={(e) => {
+                            setType(e.target.value);
+                            setSelectedRoom("");
+                            setSelectedTool("");
+                        }}
+                    >
+                        <option value="">-- Chọn loại sự cố --</option>
+                        <option value="room">Phòng</option>
+                        <option value="tool">Thiết Bị</option>
                     </select>
                 </div>
 
-                <div className="user-form-group">
-                    <label>Thiết Bị Gặp Sự Cố</label>
-                    <select defaultValue="">
-                        <option value="" disabled>-- Chọn thiết bị --</option>
-                        <option>Máy Chiếu Epson</option>
-                        <option>Laptop Dell</option>
-                    </select>
-                </div>
+                {type === "room" ? (
+                    <div className="user-form-group">
+                        <label>Phòng Gặp Sự Cố</label>
+                        <select
+                            value={selectedRoom}
+                            onChange={(e) => setSelectedRoom(e.target.value)}
+                        >
+                            <option value="">-- Chọn phòng --</option>
+
+                            {rooms.map((room) => (
+                                <option key={room.room_id} value={room.room_id}>
+                                    {room.roomname}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                ) : type === "tool" ? (
+                    <>
+                        <div className="user-form-group">
+                            <label>Thiết Bị Gặp Sự Cố</label>
+                            <select
+                                value={selectedTool}
+                                onChange={(e) => setSelectedTool(e.target.value)}
+                            >
+                                <option value="">-- Chọn thiết bị --</option>
+
+                                {tools.map((tool) => (
+                                    <option key={tool.tool_id} value={tool.tool_id}>
+                                        {tool.toolname}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div className="user-form-group">
+                            <label>Phòng Thiết Bị Sự Cố</label>
+                            <select
+                                value={selectedRoom}
+                                onChange={(e) => setSelectedRoom(e.target.value)}
+                            >
+                                <option value="">-- Chọn phòng --</option>
+
+                                {rooms.map((room) => (
+                                    <option key={room.room_id} value={room.room_id}>
+                                        {room.roomname}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+                    </>
+                ) : ""}
 
                 <div className="user-form-group user-form-full">
                     <label>Mô Tả Sự Cố</label>
                     <textarea
                         rows="5"
-                        placeholder="Mô tả tình trạng thiết bị đang gặp phải..."
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        placeholder="Mô tả tình trạng đang gặp phải..."
                     ></textarea>
                 </div>
 
                 <div className="user-form-group user-form-full">
                     <label>Hình Ảnh Minh Họa</label>
-                    <input type="file" accept="image/*" />
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => setImage(e.target.files[0])}
+                    />
                     <p>Tối đa 1 ảnh.</p>
                 </div>
-
             </UserForm>
-
         </div>
     );
 }

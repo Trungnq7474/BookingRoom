@@ -11,6 +11,7 @@ const getIncident = async (req, res) => {
                 t.toolname,
                 t.tooltype,
                 r.roomname,
+                r.roomtype,
                 r.location,
                 r.floor
             FROM incidents i
@@ -22,7 +23,7 @@ const getIncident = async (req, res) => {
         res.json(result);
     } 
 
-    catch (error) {
+    catch (err) {
         res.send(err.message)
     }
 };
@@ -64,4 +65,38 @@ const assignIncident = async (req, res) => {
     }
 };
 
-module.exports = { getIncident, deleteIncident, assignIncident };
+const addIncident = async (req, res) => {
+    try {
+        const {
+            user_id,
+            room_id,
+            tool_id,
+            description
+        } = req.body;
+
+        const image = req.file ? `/uploads/${req.file.filename}` : null;
+
+        await db.promise().query(
+            `INSERT INTO incidents
+            (user_id, room_id, tool_id, employment, report_time, description, image, status)
+            VALUES (?, ?, ?, ?, NOW(), ?, ?, ?)`,
+            [
+                user_id,
+                room_id,
+                tool_id || null,
+                null,
+                description,
+                image,
+                "Chờ Phân Công"
+            ]
+        );
+
+        res.json({ message: "Gửi Báo Cáo Sự Cố Thành Công !" });
+    }
+
+    catch (err) {
+        res.send(err.message);
+    }
+};
+
+module.exports = { getIncident, deleteIncident, assignIncident, addIncident };

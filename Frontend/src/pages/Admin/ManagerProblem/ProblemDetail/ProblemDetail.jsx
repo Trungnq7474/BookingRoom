@@ -10,7 +10,7 @@ function ProblemDetail({ onClose, incident }) {
                     : incident?.image
                 }
                 status={incident?.status}
-                name={incident?.toolname}
+                name={incident?.tool_id ? incident?.toolname : incident?.roomname}
                 title="Thông Tin Báo Cáo Sự Cố"
                 statusClass={
                     incident?.status === "Chờ Phân Công"
@@ -46,7 +46,9 @@ function ProblemDetail({ onClose, incident }) {
 
                         <p>
                             <i className="fa-solid fa-circle-exclamation"></i>
-                            <span><b>Loại Sự Cố:</b> {incident?.tooltype}</span>
+                            <span>
+                                <b>Loại Sự Cố:</b> {incident?.tool_id ? incident?.tooltype : incident?.roomtype}
+                            </span>
                         </p>
                     </>
                 }

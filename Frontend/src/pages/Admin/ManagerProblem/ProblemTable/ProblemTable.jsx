@@ -21,7 +21,13 @@ function ProblemTable({ onView, data, onDelete, onAssign }) {
 
         { title: "Người Báo Cáo", key: "full_name" },
 
-        { title: "Loại Sự Cố", key: "tooltype" },
+       {
+            title: "Loại Sự Cố",
+            key: "tooltype",
+            render: (value, item) => (
+                item?.tool_id ? value : item?.roomtype
+            )
+        },
 
         {
             title: "Trạng Thái",
