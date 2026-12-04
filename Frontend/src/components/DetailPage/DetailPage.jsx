@@ -1,6 +1,6 @@
 import "./DetailPage.css";
 
-function DetailPage({ image, name, status, statusIcon, statusClass, children, onClose }) {
+function DetailPage({ image, name, status, statusIcon, statusClass, children, onClose, onBooking }) {
     return (
         <div className="detail-page-overlay">
 
@@ -31,7 +31,7 @@ function DetailPage({ image, name, status, statusIcon, statusClass, children, on
                             Đóng
                         </button>
 
-                        <button className="detail-page-button-booking">
+                        <button className="detail-page-button-booking" onClick={onBooking}>
                             <i className="fa-solid fa-calendar-check"></i>
                             Đặt Lịch
                         </button>

@@ -1,8 +1,31 @@
 import { useState, useEffect } from "react";
-import { getBooking, deleteBooking, approveBooking, rejectBooking } from "../services/bookingsService.js";
+import { getBooking, addBooking, deleteBooking, approveBooking, rejectBooking } from "../services/bookingsService.js";
 
-function useBookings() {
+function useBookings(bookingData) {
     const [bookings, setBookings] = useState([]);
+
+    const [type, setType] = useState(bookingData?.type || "");
+    const [selectedRoom, setSelectedRoom] = useState(bookingData?.room_id || "");
+    const [selectedTool, setSelectedTool] = useState(bookingData?.tool_id || "");
+    const [studentCount, setStudentCount] = useState("");
+    const [bookingDate, setBookingDate] = useState("");
+    const [selectedShift, setSelectedShift] = useState("");
+    const [purpose, setPurpose] = useState("");
+
+    const shifts = {
+        1: ["06:45", "09:25"],
+        2: ["09:30", "11:50"],
+        3: ["12:10", "14:50"],
+        4: ["15:00", "17:10"]
+    };
+
+    const startTime = bookingDate && selectedShift
+        ? `${bookingDate} ${shifts[selectedShift][0]}`
+        : "";
+
+    const endTime = bookingDate && selectedShift
+        ? `${bookingDate} ${shifts[selectedShift][1]}`
+        : "";
 
     useEffect(() => {
         const getBookings = async () => {
@@ -23,6 +46,29 @@ function useBookings() {
         return () => clearInterval(interval);
 
     }, []);
+
+    const addBookings = async (data) => {
+        try {
+            await addBooking(data);
+            
+            alert("Gửi Đăng Ký Thành Công !");
+
+            setType("");
+            setSelectedRoom("");
+            setSelectedTool("");
+            setStudentCount("");
+            setBookingDate("");
+            setSelectedShift("");
+            setPurpose("");
+
+            const res = await getBooking();
+            setBookings(res.data);
+        }
+
+        catch (err) {
+            console.log(err);
+        }
+    };
 
     const deleteBookings = async (booking_id) => {
         try {
@@ -63,7 +109,29 @@ function useBookings() {
         }
     };
 
-    return { bookings, deleteBookings, approveBookings, rejectBookings };
+      return {
+        bookings,
+        type,
+        setType,
+        selectedRoom,
+        setSelectedRoom,
+        selectedTool,
+        setSelectedTool,
+        studentCount,
+        setStudentCount,
+        bookingDate,
+        setBookingDate,
+        selectedShift,
+        setSelectedShift,
+        startTime,
+        endTime,
+        purpose,
+        setPurpose,
+        addBookings,
+        deleteBookings,
+        approveBookings,
+        rejectBookings
+    };
 };
 
 export default useBookings;

@@ -1,9 +1,22 @@
+import { useNavigate } from "react-router-dom";
 import DetailPage from "../../../../components/DetailPage/DetailPage.jsx";
 import commonImages from "../../../../utils/commonImages.js";
 
 function RoomToolDetail({ item, type, onClose }) {
 
+    const navigate = useNavigate();
+
     const isRoom = type === "room";
+
+    const handleBooking = () => {
+        navigate("/user/booking", {
+            state: {
+                type: isRoom ? item?.roomtype : "Thiết Bị",
+                room_id: isRoom ? item?.room_id : "",
+                tool_id: isRoom ? "" : item?.tool_id
+            }
+        });
+    };
 
     return (
         <DetailPage
@@ -21,6 +34,7 @@ function RoomToolDetail({ item, type, onClose }) {
                 ? "active"
                 : "maintenance"}
             onClose={onClose}
+            onBooking={handleBooking}
         >
 
             <div className="detail-page-information-item">

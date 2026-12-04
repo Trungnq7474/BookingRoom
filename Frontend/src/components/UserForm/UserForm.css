@@ -86,7 +86,7 @@
     font-weight: bold;
 }
 
-.user-form-group input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+.user-form-group input[type="date"]::-webkit-calendar-picker-indicator {
     cursor: pointer;
     filter: invert(39%) sepia(75%) saturate(600%) hue-rotate(135deg);
 }

@@ -1,4 +1,4 @@
-.page-title {
+.page-titles {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -7,11 +7,12 @@
     text-align: center;
 }
 
-.page-title h1 {
+.page-titles h1 {
     color: #078b8e;
+    margin-bottom: 10px;
 }
 
-.page-title p {
+.page-titles p {
     color: #777;
     font-size: 17px;
 }

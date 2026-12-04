@@ -5,6 +5,10 @@ export const getBooking = () => {
     return axios.get(`${API}/bookings`);
 };
 
+export const addBooking = (data) => {
+    return axios.post(`${API}/bookings`, data);
+};
+
 export const deleteBooking = (booking_id) => {
     return axios.delete(`${API}/bookings/${booking_id}`);
 };

@@ -65,7 +65,7 @@ function Report() {
                             setSelectedTool("");
                         }}
                     >
-                        <option value="">-- Chọn loại sự cố --</option>
+                        <option value="" disabled>-- Chọn loại sự cố --</option>
                         <option value="room">Phòng</option>
                         <option value="tool">Thiết Bị</option>
                     </select>
@@ -78,7 +78,7 @@ function Report() {
                             value={selectedRoom}
                             onChange={(e) => setSelectedRoom(e.target.value)}
                         >
-                            <option value="">-- Chọn phòng --</option>
+                            <option value="" disabled>-- Chọn phòng --</option>
 
                             {rooms.map((room) => (
                                 <option key={room.room_id} value={room.room_id}>
@@ -95,7 +95,7 @@ function Report() {
                                 value={selectedTool}
                                 onChange={(e) => setSelectedTool(e.target.value)}
                             >
-                                <option value="">-- Chọn thiết bị --</option>
+                                <option value="" disabled>-- Chọn thiết bị --</option>
 
                                 {tools.map((tool) => (
                                     <option key={tool.tool_id} value={tool.tool_id}>
@@ -111,7 +111,7 @@ function Report() {
                                 value={selectedRoom}
                                 onChange={(e) => setSelectedRoom(e.target.value)}
                             >
-                                <option value="">-- Chọn phòng --</option>
+                                <option value="" disabled>-- Chọn phòng --</option>
 
                                 {rooms.map((room) => (
                                     <option key={room.room_id} value={room.room_id}>
