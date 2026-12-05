@@ -175,12 +175,6 @@ const getBookingHistory = async (req, res) => {
                 END AS room_name,
 
                 CASE
-                    WHEN b.tool_id IS NOT NULL THEN t.tooltype
-                    ELSE r.roomtype
-                END AS type,
-
-
-                CASE
                     WHEN b.tool_id IS NOT NULL THEN t.location
                     ELSE r.location
                 END AS location,

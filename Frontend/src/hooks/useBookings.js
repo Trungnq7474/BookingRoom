@@ -42,7 +42,7 @@ function useBookings(bookingData) {
 
         const interval = setInterval(() => {
             getBookings();
-        }, 10);
+        }, 100);
 
         return () => clearInterval(interval);
     }, []);
@@ -60,7 +60,7 @@ function useBookings(bookingData) {
 
         const interval = setInterval(() => {
             getHistories();
-        }, 10);
+        }, 100);
 
         return () => clearInterval(interval);
 

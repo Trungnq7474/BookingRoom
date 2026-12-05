@@ -1,3 +1,4 @@
+import { useState } from "react";
 import "./History.css";
 import PageTitle from "../../../components/PageTitle/PageTitle.jsx";
 import useBookings from "../../../hooks/useBookings.js";
@@ -5,6 +6,13 @@ import useBookings from "../../../hooks/useBookings.js";
 function History() {
 
     const { histories } = useBookings();
+    console.log(histories.map((item) => item.type));
+
+    const [filter, setFilter] = useState("Tất Cả");
+
+    const filterHistories = filter === "Tất Cả"
+        ? histories
+        : histories.filter((history) => history.type === filter);
 
     return (
         <div className="history-container">
@@ -15,15 +23,15 @@ function History() {
             />
 
             <div className="history-filter">
-                <button className="active">Tất Cả</button>
-                <button>Phòng Máy</button>
-                <button>Phòng Thư Viện</button>
-                <button>Thiết Bị</button>
+                <button className={filter === "Tất Cả" ? "active" : ""} onClick={() => setFilter("Tất Cả")}>Tất Cả</button>
+                <button className={filter === "Phòng Máy" ? "active" : ""} onClick={() => setFilter("Phòng Máy")}>Phòng Máy</button>
+                <button className={filter === "Phòng Thư Viện" ? "active" : ""} onClick={() => setFilter("Phòng Thư Viện")}>Phòng Thư Viện</button>
+                <button className={filter === "Thiết Bị" ? "active" : ""} onClick={() => setFilter("Thiết Bị")}>Thiết Bị</button>
             </div>
 
             <div className="history-list">
 
-                {histories.map((history) => (
+                {filterHistories.map((history) => (
 
                     <div className="history-card" key={history.booking_id}>
 
