@@ -8,7 +8,13 @@ export const loginUser = (data) => {
 };
 
 export const getProfile = () => {
-    return axios.get(`${API}/users/me`, {
+    return axios.get(`${API}/users/profile`, {
+        withCredentials: true
+    });
+};
+
+export const editProfile = (user) => {
+    return axios.put(`${API}/users/profile`, user, {
         withCredentials: true
     });
 };

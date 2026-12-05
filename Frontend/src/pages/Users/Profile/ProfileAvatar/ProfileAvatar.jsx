@@ -22,7 +22,13 @@ function ProfileAvatar() {
                 </div>
 
                 <h2>{user?.full_name}</h2>
-                <p>{user?.role}</p>
+                <p className={`profile-role ${
+                    user?.role === "Sinh Viên" ? "student" :
+                    user?.role === "Giảng Viên" ? "teacher" :
+                    user?.role === "Nhân Viên Kỹ Thuật" ? "technician" : ""
+                }`}>
+                    {user?.role}
+                </p>
 
                 <button
                     className="profile-logout-button"

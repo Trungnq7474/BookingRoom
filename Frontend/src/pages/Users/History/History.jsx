@@ -1,7 +1,11 @@
 import "./History.css";
 import PageTitle from "../../../components/PageTitle/PageTitle.jsx";
+import useBookings from "../../../hooks/useBookings.js";
 
 function History() {
+
+    const { histories } = useBookings();
+
     return (
         <div className="history-container">
 
@@ -10,7 +14,6 @@ function History() {
                 description="Theo dõi tất cả các lần đăng ký phòng và thiết bị."
             />
 
-            {/* Bộ lọc */}
             <div className="history-filter">
                 <button className="active">Tất Cả</button>
                 <button>Phòng Máy</button>
@@ -18,126 +21,83 @@ function History() {
                 <button>Thiết Bị</button>
             </div>
 
-            {/* Danh sách lịch sử */}
             <div className="history-list">
 
-                {/* Đăng ký 1 */}
-                <div className="history-card">
+                {histories.map((history) => (
 
-                    <div className="history-card-header">
-                        <div>
-                            <h2>Phòng Máy H003</h2>
-                            <span>Phòng Máy</span>
+                    <div className="history-card" key={history.booking_id}>
+
+                        <div className="history-card-header">
+                            <div>
+                                <h2>{history?.name}</h2>
+                                <span>{history?.type}</span>
+                            </div>
+
+                            <div className={`history-status ${
+                                history?.status === "Chờ Duyệt" ? "pending" :
+                                history?.status === "Đã Duyệt" ? "received" :
+                                history?.status === "Đang Sử Dụng" ? "active" :
+                                history?.status === "Đã Sử Dụng" ? "completed" : "rejected"
+                            }`}>
+                                {history?.status === "Chờ Duyệt" ? (
+                                    <><i className="fa-solid fa-clock"></i> {history?.status}</>
+                                ) : history?.status === "Đã Duyệt" ? (
+                                    <><i className="fa-solid fa-circle-check"></i> {history?.status}</>
+                                ) : history?.status === "Đang Sử Dụng" ? (
+                                    <><i className="fa-solid fa-gear"></i> {history?.status}</>
+                                ) : history?.status === "Đã Sử Dụng" ? (
+                                    <><i className="fa-solid fa-square-check"></i> {history?.status}</>
+                                ) : (
+                                    <><i className="fa-solid fa-circle-xmark"></i> {history?.status}</>
+                                )}
+                            </div>
                         </div>
 
-                        <span className="history-status waiting">
-                            Chờ Duyệt
-                        </span>
+                        <div className="history-card-information">
+
+                            <div className="history-info-item">
+                                <i className="fa-solid fa-calendar"></i>
+                                <div>
+                                    <label>Ngày Đăng Ký</label>
+                                    <p>{new Date (history?.register_time).toLocaleString("vi-VN")}</p>
+                                </div>
+                            </div>
+
+                            <div className="history-info-item">
+                                <i className="fa-solid fa-clock"></i>
+                                <div>
+                                    <label>Thời Gian Bắt Đầu</label>
+                                    <p>{new Date (history?.start_time).toLocaleString("vi-VN")}</p>
+                                </div>
+                            </div>
+
+                            <div className="history-info-item">
+                                <i className="fa-solid fa-clock"></i>
+                                <div>
+                                    <label>Thời Gian Kết Thúc</label>
+                                    <p>{new Date (history?.end_time).toLocaleString("vi-VN")}</p>
+                                </div>
+                            </div>
+
+                            <div className="history-info-item">
+                                <i className="fa-solid fa-location-dot"></i>
+                                <div>
+                                    <label>Vị Trí</label>
+                                    <p>{history?.room_name} - {history?.location} - {history?.floor}</p>
+                                </div>
+                            </div>
+
+                            <div className="history-info-item">
+                                <i className="fa-solid fa-clipboard-list"></i>
+                                <div>
+                                    <label>Mục Đích Sử Dụng</label>
+                                    <p>{history?.purpose}</p>
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
-
-                    <div className="history-card-information">
-
-                        <div className="history-info-item">
-                            <i className="fa-solid fa-calendar"></i>
-                            <div>
-                                <label>Ngày Đăng Ký</label>
-                                <p>28/11/2026</p>
-                            </div>
-                        </div>
-
-                        <div className="history-info-item">
-                            <i className="fa-solid fa-clock"></i>
-                            <div>
-                                <label>Thời Gian Bắt Đầu</label>
-                                <p>29/11/2026 - 07:00</p>
-                            </div>
-                        </div>
-
-                        <div className="history-info-item">
-                            <i className="fa-solid fa-clock"></i>
-                            <div>
-                                <label>Thời Gian Kết Thúc</label>
-                                <p>29/11/2026 - 09:00</p>
-                            </div>
-                        </div>
-
-                        <div className="history-info-item">
-                            <i className="fa-solid fa-location-dot"></i>
-                            <div>
-                                <label>Vị Trí</label>
-                                <p>Khu H - Tầng Trệt</p>
-                            </div>
-                        </div>
-
-                        <div className="history-info-item">
-                            <i className="fa-solid fa-clipboard-list"></i>
-                            <div>
-                                <label>Mục Đích Sử Dụng</label>
-                                <p>Thực hành lập trình và làm bài tập nhóm.</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                {/* Đăng ký 2 */}
-                <div className="history-card">
-
-                    <div className="history-card-header">
-                        <div>
-                            <h2>Máy Chiếu Epson</h2>
-                            <span>Thiết Bị</span>
-                        </div>
-
-                        <span className="history-status using">
-                            Đang Sử Dụng
-                        </span>
-                    </div>
-
-                    <div className="history-card-information">
-
-                        <div className="history-info-item">
-                            <i className="fa-solid fa-calendar"></i>
-                            <div>
-                                <label>Ngày Đăng Ký</label>
-                                <p>25/11/2026</p>
-                            </div>
-                        </div>
-
-                        <div className="history-info-item">
-                            <i className="fa-solid fa-clock"></i>
-                            <div>
-                                <label>Thời Gian Bắt Đầu</label>
-                                <p>26/11/2026 - 13:00</p>
-                            </div>
-                        </div>
-
-                        <div className="history-info-item">
-                            <i className="fa-solid fa-clock"></i>
-                            <div>
-                                <label>Thời Gian Kết Thúc</label>
-                                <p>26/11/2026 - 15:00</p>
-                            </div>
-                        </div>
-
-                        <div className="history-info-item">
-                            <i className="fa-solid fa-location-dot"></i>
-                            <div>
-                                <label>Vị Trí</label>
-                                <p>Khu H - Tầng Trệt</p>
-                            </div>
-                        </div>
-
-                        <div className="history-info-item">
-                            <i className="fa-solid fa-clipboard-list"></i>
-                            <div>
-                                <label>Mục Đích Sử Dụng</label>
-                                <p>Trình chiếu nội dung thuyết trình môn học.</p>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
+                ))}
             </div>
         </div>
     );

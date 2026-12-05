@@ -22,3 +22,9 @@ export const approveBooking = (booking_id) => {
 export const rejectBooking = (booking_id) => {
     return axios.put(`${API}/bookings/${booking_id}/reject`);
 };
+
+export const getBookingHistory = () => {
+    return axios.get(`${API}/bookings/history`, {
+        withCredentials: true
+    });
+};

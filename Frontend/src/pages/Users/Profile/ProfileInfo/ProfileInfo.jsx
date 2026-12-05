@@ -1,10 +1,22 @@
-import { useContext } from "react";
-import { AuthContext } from "../../../../contexts/AuthContext.js";
 import "./ProfileInfo.css";
+import useProfile from "../../../../hooks/useProfile.js";
 
 function ProfileInfo() {
 
-    const { user } = useContext(AuthContext);
+    const {
+        user,
+        isEditing,
+        userCode,
+        setUserCode,
+        fullName,
+        setFullName,
+        phone,
+        setPhone,
+        handleEdit,
+        handleSave
+
+    } = useProfile();
+    console.log(user);
 
     return (
         <>
@@ -18,12 +30,12 @@ function ProfileInfo() {
 
                     <div className="profile-buttons">
 
-                        <button className="profile-edit-button">
+                        <button className="profile-edit-button" onClick={handleEdit}>
                             <i className="fa-solid fa-pen"></i>
                             Chỉnh Sửa
                         </button>
 
-                        <button className="profile-save-button">
+                        <button className="profile-save-button" onClick={handleSave} disabled={!isEditing}>
                             <i className="fa-solid fa-floppy-disk"></i>
                             Lưu Thay Đổi
                         </button>
@@ -36,12 +48,20 @@ function ProfileInfo() {
 
                     <div className="profile-item">
                         <label>Mã Số</label>
-                        <input value={user?.user_code || ""} readOnly />
+                        <input
+                            value={userCode}
+                            onChange={(e) => setUserCode(e.target.value)}
+                            readOnly={!isEditing}
+                        />
                     </div>
 
                     <div className="profile-item">
                         <label>Họ Và Tên</label>
-                        <input value={user?.full_name || ""} readOnly />
+                        <input
+                            value={fullName}
+                            onChange={(e) => setFullName(e.target.value)}
+                            readOnly={!isEditing}
+                        />
                     </div>
 
                     <div className="profile-item">
@@ -51,7 +71,11 @@ function ProfileInfo() {
 
                     <div className="profile-item">
                         <label>Số Điện Thoại</label>
-                        <input value={user?.phone || ""} readOnly />
+                        <input
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            readOnly={!isEditing}
+                        />
                     </div>
 
                 </div>

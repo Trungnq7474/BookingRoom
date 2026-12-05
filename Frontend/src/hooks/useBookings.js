@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
-import { getBooking, addBooking, deleteBooking, approveBooking, rejectBooking } from "../services/bookingsService.js";
+import { getBooking, addBooking, deleteBooking, approveBooking, rejectBooking,  getBookingHistory } from "../services/bookingsService.js";
 
 function useBookings(bookingData) {
+
     const [bookings, setBookings] = useState([]);
+    const [histories, setHistories] = useState([]);
 
     const [type, setType] = useState(bookingData?.type || "");
     const [selectedRoom, setSelectedRoom] = useState(bookingData?.room_id || "");
@@ -16,7 +18,7 @@ function useBookings(bookingData) {
         1: ["06:45", "09:25"],
         2: ["09:30", "11:50"],
         3: ["12:10", "14:50"],
-        4: ["15:00", "17:10"]
+        4: ["15:00", "17:10"],
     };
 
     const startTime = bookingDate && selectedShift
@@ -33,7 +35,6 @@ function useBookings(bookingData) {
                 const res = await getBooking();
                 setBookings(res.data);
             }
-
             catch (err) {
                 console.log(err);
             }
@@ -42,7 +43,25 @@ function useBookings(bookingData) {
         const interval = setInterval(() => {
             getBookings();
         }, 10);
-        
+
+        return () => clearInterval(interval);
+    }, []);
+
+    useEffect(() => {
+        const getHistories = async () => {
+            try {
+                const res = await getBookingHistory();
+                setHistories(res.data);
+            }
+            catch (err) {
+                console.log(err);
+            }
+        };
+
+        const interval = setInterval(() => {
+            getHistories();
+        }, 10);
+
         return () => clearInterval(interval);
 
     }, []);
@@ -50,7 +69,7 @@ function useBookings(bookingData) {
     const addBookings = async (data) => {
         try {
             await addBooking(data);
-            
+
             alert("Gửi Đăng Ký Thành Công !");
 
             setType("");
@@ -64,7 +83,6 @@ function useBookings(bookingData) {
             const res = await getBooking();
             setBookings(res.data);
         }
-
         catch (err) {
             console.log(err);
         }
@@ -77,7 +95,6 @@ function useBookings(bookingData) {
             const res = await getBooking();
             setBookings(res.data);
         }
-
         catch (err) {
             console.log(err);
         }
@@ -90,7 +107,6 @@ function useBookings(bookingData) {
             const res = await getBooking();
             setBookings(res.data);
         }
-
         catch (err) {
             console.log(err);
         }
@@ -103,14 +119,14 @@ function useBookings(bookingData) {
             const res = await getBooking();
             setBookings(res.data);
         }
-
         catch (err) {
             console.log(err);
         }
     };
 
-      return {
+    return {
         bookings,
+        histories,
         type,
         setType,
         selectedRoom,
@@ -132,6 +148,6 @@ function useBookings(bookingData) {
         approveBookings,
         rejectBookings
     };
-};
+}
 
 export default useBookings;

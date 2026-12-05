@@ -99,27 +99,28 @@
     display: inline-block;
     padding: 7px 13px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 17px;
     font-weight: bold;
     white-space: nowrap;
+    color: white;
 }
 
-.history-status.waiting {
-    background: #fff4df;
-    color: #d99419;
+.history-status.pending {
+    background: #ff891e;
 }
 
-.history-status.using {
-    background: #e5f2ff;
-    color: #2878c7;
+.history-status.active {
+    background: #1900ff;
+}
+
+.history-status.received  {
+    background: #657765;
 }
 
 .history-status.completed {
-    background: #e5f6ed;
-    color: #219653;
+    background: #26964b;
 }
 
 .history-status.rejected {
-    background: #ffe8e8;
-    color: #d64545;
+    background: rgb(217, 0, 22);
 }

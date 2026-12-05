@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { AuthContext } from "./AuthContext.js";
-import { loginUser, getProfile, logoutUser } from "../services/authsService.js";
+import { loginUser, getProfile, editProfile, logoutUser } from "../services/authsService.js";
 
 function AuthProvider({ children }) {
     const [user, setUser] = useState(null);
@@ -9,6 +9,7 @@ function AuthProvider({ children }) {
         const checkLogin = async () => {
             try {
                 const res = await getProfile();
+                console.log("Dữ liệu Backend:", res.data);
                 setUser(res.data);
             }
 
@@ -45,9 +46,26 @@ function AuthProvider({ children }) {
         }
     };
 
+    const editProfiles = async (data) => {
+        try {
+            const res = await editProfile(data);
+            
+            setUser({
+                ...user,
+                ...data
+            });
+
+            return res.data;
+        }
+
+        catch (err) {
+            return err.response?.data;
+        }
+    };
+
     return (
         <>
-            <AuthContext.Provider value={{ user, login, logout }}>
+            <AuthContext.Provider value={{ user, login, logout, editProfiles }}>
                 {children}
             </AuthContext.Provider>
         </>

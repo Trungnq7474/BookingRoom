@@ -95,6 +95,24 @@ const editUser = async (req, res) => {
     }
 };
 
+const editProfile = async (req, res) => {
+    try {
+        const { user_code, full_name, phone } = req.body;
+
+        await db.promise().query(
+            `UPDATE users SET user_code = ?, full_name = ?, phone = ?
+            WHERE user_id = ?`,
+            [user_code, full_name, phone, req.user_id]
+        );
+
+        res.json({ message: "Cập Nhật Hồ Sơ Thành Công !"});
+    }
+
+    catch (err) {
+        res.send(err.message);
+    }
+};
+
 const deleteUser = async (req, res) => {
     try {
         const { user_id } = req.params;
@@ -140,4 +158,4 @@ const logout = (req, res) => {
     });
 };
 
-module.exports = { login, getUser, addUser, editUser, deleteUser, getProfile, logout };
+module.exports = { login, getUser, addUser, editUser, editProfile, deleteUser, getProfile, logout };

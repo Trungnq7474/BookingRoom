@@ -158,4 +158,51 @@ const rejectBooking = async (req, res) => {
     }
 };
 
-module.exports = { getBooking, addBooking, deleteBooking, approveBooking, rejectBooking };
+const getBookingHistory = async (req, res) => {
+    try {
+        const [result] = await db.promise().query(
+            `SELECT
+                b.*,
+
+                CASE
+                    WHEN b.tool_id IS NOT NULL THEN t.toolname
+                    ELSE r.roomname
+                END AS name,
+
+                CASE
+                    WHEN b.tool_id IS NOT NULL THEN t.roomname
+                    ELSE r.roomname
+                END AS room_name,
+
+                CASE
+                    WHEN b.tool_id IS NOT NULL THEN t.tooltype
+                    ELSE r.roomtype
+                END AS type,
+
+
+                CASE
+                    WHEN b.tool_id IS NOT NULL THEN t.location
+                    ELSE r.location
+                END AS location,
+
+                CASE
+                    WHEN b.tool_id IS NOT NULL THEN t.floor
+                    ELSE r.floor
+                END AS floor
+
+            FROM bookings b
+            LEFT JOIN rooms r ON b.room_id = r.room_id
+            LEFT JOIN tools t ON b.tool_id = t.tool_id
+
+            WHERE b.user_id = ?`,
+            [req.user_id]
+        );
+
+        res.json(result);
+    }
+    catch (err) {
+        res.send(err.message);
+    }
+};
+
+module.exports = { getBooking, addBooking, deleteBooking, approveBooking, rejectBooking, getBookingHistory };
