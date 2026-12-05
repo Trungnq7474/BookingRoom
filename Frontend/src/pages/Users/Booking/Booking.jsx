@@ -6,10 +6,13 @@ import UserForm from "../../../components/UserForm/UserForm.jsx";
 import useBookings from "../../../hooks/useBookings.js";
 import useRooms from "../../../hooks/useRooms.js";
 import useTools from "../../../hooks/useTools.js";
+import { NotificationContext } from "../../../contexts/NotificationContext.js";
 
 function Booking() {
 
     const { user } = useContext(AuthContext);
+
+    const { showNotification } = useContext(NotificationContext);
 
     const { rooms } = useRooms();
     const { tools } = useTools();
@@ -40,6 +43,19 @@ function Booking() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
+
+        if (
+            !type ||
+            ((type === "Phòng Máy" || type === "Phòng Thư Viện") && !selectedRoom) ||
+            (type === "Thiết Bị" && !selectedTool) ||
+            (type === "Phòng Máy" && user?.role === "Sinh Viên" && !studentCount) ||
+            !bookingDate ||
+            !selectedShift ||
+            !purpose.trim()
+        ) {
+            showNotification("Vui Lòng Nhập Đầy Đủ Thông Tin !", "error");
+            return;
+        }
 
         const data = {
             user_id: user.user_id,

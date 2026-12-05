@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { NotificationContext } from "../../../../contexts/NotificationContext.js";
 import "./ToolForm.css";
 import Form from "../../../../components/Form/Form.jsx";
 
@@ -10,7 +11,20 @@ function ToolForm({ onClose, onAdd, onEdit, tool, isEdit }) {
     const [image, setImage] = useState(null);
     const [description, setDescription] = useState(tool?.description || "");
 
+    const { showNotification } = useContext(NotificationContext);
+
     const handleSubmit = async () => {
+        if (
+            !toolname.trim() ||
+            !status ||
+            !tooltype.trim() ||
+            !description.trim() ||
+            (!isEdit && !image)
+        ) {
+            showNotification("Vui Lòng Nhập Đầy Đủ Thông Tin !", "error");
+            return;
+        }
+
         const formData = new FormData();
 
         formData.append("toolname", toolname);
@@ -27,10 +41,12 @@ function ToolForm({ onClose, onAdd, onEdit, tool, isEdit }) {
 
         if(isEdit) {
             await onEdit(tool.tool_id, formData);
+            showNotification("Cập Nhật Thiết Bị Thành Công !", "success");
         }
 
         else {
             await onAdd(formData);
+            showNotification("Thêm Thiết Bị Thành Công !", "success");
         }
 
         onClose();

@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { NotificationContext } from "../../../contexts/NotificationContext.js";
 import UserTitle from "./UserTitle/UserTitle.jsx";
 import UserTable from "./UserTable/UserTable.jsx";
 import Pagination from "../../../components/Pagination/Pagination.jsx";
@@ -8,6 +10,8 @@ import useUsers from "../../../hooks/useUsers.js";
 import usePagination from "../../../hooks/usePagination.js";
 import useSearch from "../../../hooks/useSearch.js";
 import useFilter from "../../../hooks/useFilter.js";
+import useConfirm from "../../../hooks/useConfirm.js";
+import ConfirmModal from "../../../components/ConfirmModal/ConfirmModal.jsx";
 
 function ManagerUser() {
 
@@ -20,6 +24,9 @@ function ManagerUser() {
     );
     const { filters, setFilters, filteredData } = useFilter(searchedData);
     const { currentPage, setCurrentPage, pages, pagesNumber } = usePagination(filteredData);
+    const { showConfirm, selectedRemove, openConfirm, closeConfirm } = useConfirm();
+
+    const { showNotification } = useContext(NotificationContext);
 
     return (
         <>
@@ -39,15 +46,7 @@ function ManagerUser() {
                         setShowEdit(true);
                     }}
 
-                    onDelete={(item) => {
-                        const confirmDelete = window.confirm(
-                            `Bạn Có Chắc Chắn Muốn Xóa Người Dùng "${item.full_name}" Không?`
-                        );
-
-                        if(confirmDelete) {
-                            deleteUsers(item.user_id);
-                        }
-                    }}
+                    onDelete={(item) => openConfirm(item)}
 
                     data={pages}
                 />
@@ -59,6 +58,20 @@ function ManagerUser() {
                 />
 
             </section>
+
+            {showConfirm ? (
+                <ConfirmModal
+                    title="XÁC NHẬN XÓA"
+                    message={`Bạn Có Chắc Chắn Muốn Xóa Người Dùng Này Không ?`}
+                    onClose={closeConfirm}
+                    onConfirm={async () => {
+                        await deleteUsers(selectedRemove.user_id);
+
+                        showNotification("Xóa Người Dùng Thành Công !", "success");
+                        closeConfirm();
+                    }}
+                />
+            ) : ""}
 
             {show ? 
                 <UserForm 

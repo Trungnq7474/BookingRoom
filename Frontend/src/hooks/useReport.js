@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { addIncident } from "../services/incidentsService.js";
+import { NotificationContext } from "../contexts/NotificationContext.js";
 
 function useReport() {
     const [type, setType] = useState("");
@@ -8,11 +9,13 @@ function useReport() {
     const [description, setDescription] = useState("");
     const [image, setImage] = useState(null);
 
+    const { showNotification } = useContext(NotificationContext);
+
     const addReports = async (data) => {
         try {
             await addIncident(data);
 
-            alert("Gửi Báo Cáo Thành Công !");
+            showNotification("Gửi Sự Cố Thành Công!", "success");
 
             setType("");
             setSelectedRoom("");
@@ -21,7 +24,6 @@ function useReport() {
             setImage(null);
 
         } catch (err) {
-            alert("Gửi Báo Cáo Thất Bại !");
             console.log(err);
         }
     };

@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { NotificationContext } from "../../../contexts/NotificationContext.js";
 import ToolTitle from "./ToolTitle/ToolTitle.jsx";
 import ToolTable from "./ToolTable/ToolTable.jsx";
 import Pagination from "../../../components/Pagination/Pagination.jsx";
@@ -10,6 +12,8 @@ import useTools from "../../../hooks/useTools.js";
 import usePagination from "../../../hooks/usePagination.js";
 import useSearch from "../../../hooks/useSearch.js";
 import useFilter from "../../../hooks/useFilter.js";
+import useConfirm from "../../../hooks/useConfirm.js";
+import ConfirmModal from "../../../components/ConfirmModal/ConfirmModal.jsx";
 
 function ManagerTool() {
 
@@ -23,6 +27,9 @@ function ManagerTool() {
     );
     const { filters, setFilters, filteredData } = useFilter(searchedData);
     const { currentPage, setCurrentPage, pages, pagesNumber } = usePagination(filteredData);
+    const { showConfirm, selectedRemove, openConfirm, closeConfirm } = useConfirm();
+    
+    const { showNotification } = useContext(NotificationContext);
 
     return (
         <>
@@ -45,15 +52,7 @@ function ManagerTool() {
                         setShowEdit(true)
                         setSelectedItem(item)
                     }}
-                    onDelete={(item) => {
-                        const confirmDelete = window.confirm(
-                            `Bạn Có Chắc Chắn Muốn Xóa Thiết Bị "${item.toolname}" Không?`
-                        )
-
-                        if(confirmDelete) {
-                            deleteTools(item.tool_id);
-                        }
-                    }}
+                    onDelete={(item) => openConfirm(item)}
                     data={pages}
                 />
 
@@ -64,6 +63,20 @@ function ManagerTool() {
                 />
 
             </section>
+
+            {showConfirm ? (
+                <ConfirmModal
+                    title="XÁC NHẬN XÓA"
+                    message="Bạn Có Chắc Chắn Muốn Xóa Thiết Bị Này Không ?"
+                    onClose={closeConfirm}
+                    onConfirm={async () => {
+                        await deleteTools(selectedRemove.tool_id);
+
+                        showNotification("Xóa Thiết Bị Thành Công !", "success");
+                        closeConfirm();
+                    }}
+                />
+            ) : ""}
 
             {show ? 
                 <ToolForm 

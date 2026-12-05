@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { NotificationContext } from "../../../contexts/NotificationContext.js";
 import RoomTitle from "./RoomTitle/RoomTitle.jsx";
 import RoomTable from "./RoomTable/RoomTable.jsx";
 import RoomForm from "./RoomForm/RoomForm.jsx";
@@ -10,6 +12,8 @@ import useRooms from "../../../hooks/useRooms.js";
 import usePagination from "../../../hooks/usePagination.js";
 import useSearch from "../../../hooks/useSearch.js";
 import useFilter from "../../../hooks/useFilter.js";
+import useConfirm from "../../../hooks/useConfirm.js";
+import ConfirmModal from "../../../components/ConfirmModal/ConfirmModal.jsx";
 
 function ManagerRoom() {
 
@@ -23,7 +27,9 @@ function ManagerRoom() {
     );
     const { filters, setFilters, filteredData } = useFilter(searchedData);
     const { currentPage, setCurrentPage, pages, pagesNumber } = usePagination(filteredData);
+    const { showConfirm, selectedRemove, openConfirm, closeConfirm } = useConfirm();
 
+    const { showNotification } = useContext(NotificationContext);
     return (
         <>
             <RoomTitle 
@@ -45,15 +51,7 @@ function ManagerRoom() {
                         setSelectedItem(item);
                         setShowEdit(true);
                     }}
-                    onDelete={(item) => {
-                        const confirmDelete = window.confirm(
-                            `Bạn Có Chắc Chắn Muốn Xóa Phòng "${item.roomname}" Không?`
-                        )
-
-                        if(confirmDelete) {
-                            deleteRooms(item.room_id);
-                        }
-                    }}
+                    onDelete={(item) => openConfirm(item)}
                     data={pages}
                 />
 
@@ -64,6 +62,20 @@ function ManagerRoom() {
                 />
 
             </section>
+
+            {showConfirm ? (
+                <ConfirmModal
+                    title="XÁC NHẬN XÓA"
+                    message="Bạn Có Chắc Chắn Muốn Xóa Phòng Này Không?"
+                    onClose={closeConfirm}
+                    onConfirm={async () => {
+                        await deleteRooms(selectedRemove.room_id);
+                        showNotification("Xóa Phòng Thành Công !", "success");
+
+                        closeConfirm();
+                    }}
+                />
+            ) : ""}
 
             {show ? 
                 <RoomForm 

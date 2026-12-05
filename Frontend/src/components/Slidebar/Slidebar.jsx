@@ -4,15 +4,23 @@ import { AuthContext } from "../../contexts/AuthContext.js";
 import useOpen from "../../hooks/useOpen.js";
 import './Slidebar.css';
 import Logo from "../../assets/logo.png";
+import { NotificationContext } from "../../contexts/NotificationContext.js";
 
 function Slidebar() {
 
     const { logout } = useContext(AuthContext);
+
+    const { showNotification } = useContext(NotificationContext);
+
     const navigate = useNavigate();
+
     const { isOpen, setIsOpen } = useOpen();
 
     const handleLogout = async () => {
         await logout();
+
+        showNotification("Đăng Xuất Thành Công !", "success");
+
         navigate("/");
     };
 

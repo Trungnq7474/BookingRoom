@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { NotificationContext } from "../../../contexts/NotificationContext.js";
 import CalendarTitle from "./CalendarTitle/CalendarTitle.jsx";
 import CalendarTable from "./CalendarTable/CalendarTable.jsx";
 import Pagination from "../../../components/Pagination/Pagination.jsx";
@@ -7,6 +9,8 @@ import useBookings from "../../../hooks/useBookings.js";
 import usePagination from "../../../hooks/usePagination.js";
 import useSearch from "../../../hooks/useSearch.js";
 import useFilter from "../../../hooks/useFilter.js";
+import useConfirm from "../../../hooks/useConfirm.js";
+import ConfirmModal from "../../../components/ConfirmModal/ConfirmModal.jsx";
 
 function ManagerCalendar() {
 
@@ -18,6 +22,10 @@ function ManagerCalendar() {
     );
     const { filters, setFilters, filteredData } = useFilter(searchedData);
     const { currentPage, setCurrentPage, pages, pagesNumber } = usePagination(filteredData);
+    const { showConfirm, selectedRemove, openConfirm, closeConfirm } = useConfirm();
+
+    const { showNotification } = useContext(NotificationContext);
+
 
     return (
         <>
@@ -35,15 +43,7 @@ function ManagerCalendar() {
                         setShowDetail(true)
                         setSelectedDetail(item)
                     }}
-                    onDelete={(item) => {
-                        const confirmDelete = window.confirm(
-                            `Bạn Có Chắc Chắn Muốn Xóa Đăng Ký Của "${item.full_name}" Không?`
-                        );
-
-                        if(confirmDelete) {
-                            deleteBookings(item.booking_id);
-                        }
-                    }}
+                    onDelete={(item) => openConfirm(item)}
                     data={pages}
                 />
 
@@ -54,6 +54,20 @@ function ManagerCalendar() {
                 />
 
             </section>
+
+            {showConfirm ? (
+                <ConfirmModal
+                    title="XÁC NHẬN XÓA"
+                    message={`Bạn Có Chắc Chắn Muốn Xóa Đăng Ký Này Không ?`}
+                    onClose={closeConfirm}
+                    onConfirm={async () => {
+                        await deleteBookings(selectedRemove.user_id);
+                        showNotification("Xóa Đăng Ký Thành Công !", "success");
+
+                        closeConfirm();
+                    }}
+                />
+            ) : ""}
 
             {showDetail ? 
                 <CalendarDetail 

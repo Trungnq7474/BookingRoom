@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { NotificationContext } from "../../../../contexts/NotificationContext.js";
 import Form from "../../../../components/Form/Form.jsx";
 
 function UserForm({ onClose, onAdd, isEdit, user, onEdit }) {
@@ -9,7 +10,20 @@ function UserForm({ onClose, onAdd, isEdit, user, onEdit }) {
     const [email, setEmail] = useState(user?.email || "");
     const [role, setRole] = useState(user?.role || "");
 
+    const { showNotification } = useContext(NotificationContext);
+
     const handleSubmit = async () => {
+        if (
+            !full_name.trim() ||
+            !user_code.trim() ||
+            !phone.trim() ||
+            !email.trim() ||
+            !role
+        ) {
+            showNotification("Vui Lòng Nhập Đầy Đủ Thông Tin !", "error");
+            return;
+        }
+
         const userData = {
             full_name,
             user_code,
@@ -20,8 +34,10 @@ function UserForm({ onClose, onAdd, isEdit, user, onEdit }) {
 
         if (isEdit) {
             await onEdit(user.user_id, userData);
+            showNotification("Cập Nhật Người Dùng Thành Công !", "success");
         } else {
             await onAdd(userData);
+            showNotification("Thêm Người Dùng Thành Công !", "success");
         }
 
         onClose();

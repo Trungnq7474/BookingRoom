@@ -1,15 +1,22 @@
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../../../../contexts/AuthContext.js"
+import { NotificationContext } from "../../../../contexts/NotificationContext.js";
 import "./ProfileAvatar.css";
 
 function ProfileAvatar() {
 
     const { user, logout } = useContext(AuthContext);
+
+    const { showNotification } = useContext(NotificationContext);
+
     const navigate = useNavigate();
 
     const handleLogout = async () => {
         await logout();
+
+        showNotification("Đăng Xuất Thành Công !", "success");
+
         navigate("/");
     };
 

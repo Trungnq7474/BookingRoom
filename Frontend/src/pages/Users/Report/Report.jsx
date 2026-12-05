@@ -5,9 +5,13 @@ import UserForm from "../../../components/UserForm/UserForm.jsx";
 import useRooms from "../../../hooks/useRooms.js";
 import useTools from "../../../hooks/useTools.js";
 import useReport from "../../../hooks/useReport.js";
+import { NotificationContext } from "../../../contexts/NotificationContext.js";
 
 function Report() {
     const { user } = useContext(AuthContext);
+
+    const { showNotification } = useContext(NotificationContext);
+
     const { rooms } = useRooms();
     const { tools } = useTools();
 
@@ -28,16 +32,24 @@ function Report() {
     const handleSubmit = (e) => {
         e.preventDefault();
 
+        if (
+            !type ||
+            !selectedRoom ||
+            (type === "tool" && !selectedTool) ||
+            !description.trim() ||
+            !image
+        ) {
+            showNotification("Vui Lòng Nhập Đầy Đủ Thông Tin !", "error");
+            return;
+        }
+
         const formData = new FormData();
 
         formData.append("user_id", user.user_id);
         formData.append("room_id", selectedRoom);
         formData.append("tool_id", selectedTool);
         formData.append("description", description);
-
-        if (image) {
-            formData.append("image", image);
-        }
+        formData.append("image", image);
 
         addReports(formData);
     };
@@ -52,7 +64,7 @@ function Report() {
             <UserForm
                 title="Thông Tin Sự Cố"
                 icon="fa-solid fa-triangle-exclamation"
-                buttonText="Gửi Báo Cáo"
+                buttonText="Gửi Sự Cố"
                 onSubmit={handleSubmit}
             >
                 <div className="user-form-group">

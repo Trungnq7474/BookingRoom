@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { NotificationContext } from "../../../contexts/NotificationContext.js";
 import MaintenanceTitle from "./MaintenanceTitle/MaintenanceTitle.jsx";
 import MaintenanceTable from "./MaintenanceTable/MaintenanceTable.jsx";
 import MaintenanceDetail from "./MaintenanceDetail/MaintenanceDetail.jsx";
@@ -7,6 +9,8 @@ import useMaintenances from "../../../hooks/useMaintenances.js";
 import usePagination from "../../../hooks/usePagination.js";
 import useSearch from "../../../hooks/useSearch.js";
 import useFilter from "../../../hooks/useFilter.js";
+import useConfirm from "../../../hooks/useConfirm.js";
+import ConfirmModal from "../../../components/ConfirmModal/ConfirmModal.jsx";
 
 function ManagerMaintenance() {
     
@@ -18,6 +22,9 @@ function ManagerMaintenance() {
     );
     const { filters, setFilters, filteredData } = useFilter(searchedData);
     const { currentPage, setCurrentPage, pages, pagesNumber } = usePagination(filteredData);
+    const { showConfirm, selectedRemove, openConfirm, closeConfirm } = useConfirm();
+
+    const { showNotification } = useContext(NotificationContext);
 
     return (
         <>
@@ -35,15 +42,7 @@ function ManagerMaintenance() {
                         setShowDetail(true)
                         setSelectedDetail(item)
                     }}
-                    onDelete={(item) => {
-                        const confirmDelete = window.confirm(
-                            `Bạn Có Chắc Chắn Muốn Xóa Đề Xuất Bảo Trì "#BT - 00${item.maintenance_id}" Không?`
-                        );
-
-                        if(confirmDelete) {
-                            deleteMaintenances(item.maintenance_id);
-                        }
-                    }}
+                    onDelete={(item) => openConfirm(item)}
                     data={pages}
                 />
 
@@ -54,6 +53,20 @@ function ManagerMaintenance() {
                 />
 
             </section>
+
+            {showConfirm ? (
+                <ConfirmModal
+                    title="XÁC NHẬN XÓA"
+                    message={`Bạn Có Chắc Chắn Muốn Xóa Đề Xuất Bảo Trì Này Không ?`}
+                    onClose={closeConfirm}
+                    onConfirm={async () => {
+                        await deleteMaintenances(selectedRemove.user_id);
+                        showNotification("Xóa Sự Cố Thành Công !", "success");
+
+                        closeConfirm();
+                    }}
+                />
+            ) : ""}
 
             {showDetail ? 
                 <MaintenanceDetail 

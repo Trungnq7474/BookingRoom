@@ -1,7 +1,22 @@
+import { useContext } from "react";
+import { NotificationContext } from "../../../../contexts/NotificationContext.js";
 import DetailModal from "../../../../components/DetailModal/DetailModal.jsx";
 import commonImages from "../../../../utils/commonImages.js";
 
 function CalendarDetail({ onClose, booking, onApprove, onReject }) {
+
+    const { showNotification } = useContext(NotificationContext);
+
+    const handleApprove = async () => {
+        await onApprove(booking?.booking_id);
+        showNotification("Duyệt Đăng Ký Thành Công !", "success");
+    };
+
+    const handleReject = async () => {
+        await onReject(booking?.booking_id);
+        showNotification("Từ Chối Đăng Ký Thành Công !", "success");
+    };
+
     return (
         <>
             <DetailModal
@@ -36,8 +51,8 @@ function CalendarDetail({ onClose, booking, onApprove, onReject }) {
                 name={booking?.name}
                 title="Thông Tin Đăng Ký"
                 showButtons={true}
-                onApprove={() => onApprove(booking?.booking_id)}
-                onReject={() => onReject(booking?.booking_id)}
+                onApprove={handleApprove}
+                onReject={handleReject}
 
                 information={
                     <>

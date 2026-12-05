@@ -26,6 +26,7 @@
     background: #078b8e;
     border-color: #078b8e;
     color: white;
+    transition: 0.3s ease-in-out;
 }
 
 .history-list {

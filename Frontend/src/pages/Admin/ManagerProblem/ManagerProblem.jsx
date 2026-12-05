@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { NotificationContext } from "../../../contexts/NotificationContext.js";
 import ProblemTitle from "./ProblemTitle/ProblemTitle.jsx";
 import ProblemTable from "./ProblemTable/ProblemTable.jsx";
 import ProblemDetail from "./ProblemDetail/ProblemDetail.jsx";
@@ -7,6 +9,8 @@ import useIncidents from "../../../hooks/useIncidents.js";
 import usePagination from "../../../hooks/usePagination.js";
 import useSearch from "../../../hooks/useSearch.js";
 import useFilter from "../../../hooks/useFilter.js";
+import useConfirm from "../../../hooks/useConfirm.js";
+import ConfirmModal from "../../../components/ConfirmModal/ConfirmModal.jsx";
 
 function ManagerProblem() {
 
@@ -18,6 +22,10 @@ function ManagerProblem() {
     ); 
     const { filters, setFilters, filteredData } = useFilter(searchedData);
     const { currentPage, setCurrentPage, pages, pagesNumber } = usePagination(filteredData);
+    const { showConfirm, selectedRemove, openConfirm, closeConfirm } = useConfirm();
+
+    const { showNotification } = useContext(NotificationContext);
+
     
     return (
         <>
@@ -35,15 +43,7 @@ function ManagerProblem() {
                         setShowDetail(true);
                         setSelectedDetail(item);
                     }}
-                    onDelete={(item) => {
-                        const confirmDelete = window.confirm(
-                            `Bạn Có Chắc Chắn Muốn Xóa Sự Cố "#SC - 00${item.incident_id}" Không?`
-                        );
-
-                        if(confirmDelete) {
-                            deleteIncidents(item.incident_id);
-                        }
-                    }}
+                    onDelete={(item) => openConfirm(item)}
                     onAssign={(incident_id, employment) => {
                         assignIncidents(incident_id, employment);
                     }}
@@ -58,6 +58,20 @@ function ManagerProblem() {
                 />
 
             </section>
+
+            {showConfirm ? (
+                <ConfirmModal
+                    title="XÁC NHẬN XÓA"
+                    message={`Bạn Có Chắc Chắn Muốn Xóa Sự Cố Này Không ?`}
+                    onClose={closeConfirm}
+                    onConfirm={async () => {
+                        await deleteIncidents(selectedRemove.user_id);
+                        showNotification("Xóa Sự Cố Thành Công !", "success");
+
+                        closeConfirm();
+                    }}
+                />
+            ) : ""}
             
             {showDetail ? 
                 <ProblemDetail 

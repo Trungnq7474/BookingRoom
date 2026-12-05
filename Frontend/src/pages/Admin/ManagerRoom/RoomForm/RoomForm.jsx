@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { NotificationContext } from "../../../../contexts/NotificationContext.js";
 import "./RoomForm.css";
 import Form from "../../../../components/Form/Form.jsx";
 
@@ -12,7 +13,23 @@ function RoomForm({ onClose, onAdd, onEdit, room, isEdit }) {
     const [image, setImage] = useState(null);
     const [description, setDescription] = useState(room?.description || "");
 
+    const { showNotification } = useContext(NotificationContext);
+
     const handleSubmit = async () => {
+
+        if(
+            !roomname.trim() ||
+            !status ||
+            !location ||
+            !floor ||
+            !capacity ||
+            !description.trim() ||
+            (!isEdit && !image)
+        ) {
+            showNotification("Vui Lòng Nhập Đầy Đủ Thông Tin !", "error");
+            return;
+        }
+
         const formData = new FormData();
 
         formData.append("roomname", roomname);
@@ -28,10 +45,12 @@ function RoomForm({ onClose, onAdd, onEdit, room, isEdit }) {
 
         if(isEdit) {
             await onEdit(room.room_id, formData);
+            showNotification("Cập Nhật Phòng Thành Công !", "success");
         }
 
         else {
             await onAdd(formData);
+            showNotification("Thêm Phòng Thành Công !", "success");
         }
             
         onClose();

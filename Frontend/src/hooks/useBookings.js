@@ -1,7 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
+import { NotificationContext } from "../contexts/NotificationContext.js";
 import { getBooking, addBooking, deleteBooking, approveBooking, rejectBooking,  getBookingHistory } from "../services/bookingsService.js";
 
 function useBookings(bookingData) {
+
+    const { showNotification } = useContext(NotificationContext);
 
     const [bookings, setBookings] = useState([]);
     const [histories, setHistories] = useState([]);
@@ -70,7 +73,7 @@ function useBookings(bookingData) {
         try {
             await addBooking(data);
 
-            alert("Gửi Đăng Ký Thành Công !");
+            showNotification("Gửi Đăng ký Thành Công !", "success");
 
             setType("");
             setSelectedRoom("");

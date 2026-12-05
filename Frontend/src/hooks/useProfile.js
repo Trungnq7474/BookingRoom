@@ -1,9 +1,11 @@
-
 import { useState, useContext } from "react";
 import { AuthContext } from "../contexts/AuthContext.js";
+import { NotificationContext } from "../contexts/NotificationContext.js";
 
 function useProfile() {
     const { user, editProfiles } = useContext(AuthContext);
+
+    const { showNotification } = useContext(NotificationContext);
 
     const [isEditing, setIsEditing] = useState(false);
     const [userCode, setUserCode] = useState("");
@@ -19,16 +21,29 @@ function useProfile() {
     };
 
     const handleSave = async () => {
+
+        if (!userCode.trim() || !fullName.trim() || !phone.trim()) {
+            showNotification("Vui Lòng Nhập Đầy Đủ Thông Tin !", "error");
+            return;
+        }
+
         const data = {
             user_code: userCode,
             full_name: fullName,
             phone: phone
         };
 
-        const res = await editProfiles(data);
+        try {
+            const res = await editProfiles(data);
 
-        alert(res.message);
-        setIsEditing(false);
+            if (res) {
+                showNotification("Cập Nhật Thông Tin Thành Công!", "success");
+                setIsEditing(false);
+            }
+        }
+        catch (err) {
+            console.log(err);
+        }
     };
 
     return {
