@@ -61,7 +61,7 @@ function ManagerMaintenance() {
                     onClose={closeConfirm}
                     onConfirm={async () => {
                         await deleteMaintenances(selectedRemove.maintenance_id);
-                        showNotification("Xóa Sự Cố Thành Công !", "success");
+                        showNotification("Xóa Đề Xuất Thành Công !", "success");
 
                         closeConfirm();
                     }}

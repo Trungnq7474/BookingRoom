@@ -24,6 +24,13 @@ function RoomToolDetail({ item, type, onClose }) {
     };
 
     const handleMaintenance = () => {
+        navigate("/user/maintenance", {
+            state: {
+                type: isRoom ? item?.roomtype : "Thiết Bị",
+                selectedRoom: item?.room_id,
+                selectedTool: isRoom ? "" : item?.tool_id
+            }
+        });
     };
 
     return (
@@ -43,11 +50,13 @@ function RoomToolDetail({ item, type, onClose }) {
                 : "maintenance"}
             onClose={onClose}
             onBooking={
-                isTechnician
-                    ? handleMaintenance
-                    : isServer
-                        ? null
-                        : handleBooking
+                item?.status !== "Hoạt Động"
+                    ? null
+                    : isTechnician
+                        ? handleMaintenance
+                        : isRoom && isServer
+                            ? null
+                            : handleBooking
             }
             bookingText={
                 isTechnician

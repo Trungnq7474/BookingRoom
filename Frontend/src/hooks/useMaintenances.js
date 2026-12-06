@@ -9,13 +9,14 @@ import {
 
 import { NotificationContext } from "../contexts/NotificationContext.js";
 
-function useMaintenances() {
+function useMaintenances(maintenanceData) {
 
     const [maintenances, setMaintenances] = useState([]);
 
-    const [type, setType] = useState("");
-    const [selectedRoom, setSelectedRoom] = useState("");
-    const [selectedTool, setSelectedTool] = useState("");
+    const [type, setType] = useState(maintenanceData?.type || "");
+    const [selectedRoom, setSelectedRoom] = useState(maintenanceData?.selectedRoom || "");
+    const [selectedTool, setSelectedTool] = useState(maintenanceData?.selectedTool || "");
+
     const [maintenanceType, setMaintenanceType] = useState("");
     const [reason, setReason] = useState("");
     const [image, setImage] = useState(null);

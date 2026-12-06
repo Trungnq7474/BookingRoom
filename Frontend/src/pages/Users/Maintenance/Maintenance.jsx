@@ -1,5 +1,7 @@
 import { useContext } from "react";
+import { useLocation } from "react-router-dom";
 import { AuthContext } from "../../../contexts/AuthContext.js";
+import { NotificationContext } from "../../../contexts/NotificationContext.js";
 import PageTitle from "../../../components/PageTitle/PageTitle.jsx";
 import UserForm from "../../../components/UserForm/UserForm.jsx";
 import useRooms from "../../../hooks/useRooms.js";
@@ -8,6 +10,11 @@ import useMaintenances from "../../../hooks/useMaintenances.js";
 
 function Maintenance() {
     const { user } = useContext(AuthContext);
+
+    const { showNotification } = useContext(NotificationContext);
+
+    const location = useLocation();
+    const maintenanceData = location.state;
 
     const { rooms } = useRooms();
     const { tools } = useTools();
@@ -20,7 +27,8 @@ function Maintenance() {
         reason, setReason,
         image, setImage,
         addMaintenances
-    } = useMaintenances();
+        
+    } = useMaintenances(maintenanceData);
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -29,8 +37,10 @@ function Maintenance() {
             !type ||
             !maintenanceType ||
             !selectedRoom ||
-            (type === "Thiết Bị" && !selectedTool)
+            (type === "Thiết Bị" && !selectedTool) ||
+            !reason
         ) {
+            showNotification("Vui Lòng Nhập Đầy Đủ Thông Tin !", "error");
             return;
         }
 
@@ -105,7 +115,7 @@ function Maintenance() {
                             <option value="" disabled>-- Chọn phòng --</option>
 
                             {rooms
-                                .filter((room) => room.roomtype === type)
+                                .filter((room) => room.roomtype === type && room.status === "Hoạt Động")
                                 .map((room) => (
                                     <option key={room.room_id} value={room.room_id}>
                                         {room.roomname}
@@ -123,11 +133,13 @@ function Maintenance() {
                             >
                                 <option value="" disabled>-- Chọn thiết bị --</option>
 
-                                {tools.map((tool) => (
-                                    <option key={tool.tool_id} value={tool.tool_id}>
-                                        {tool.toolname}
-                                    </option>
-                                ))}
+                                {tools
+                                    .filter((tool) => tool.status === "Hoạt Động")
+                                    .map((tool) => (
+                                        <option key={tool.tool_id} value={tool.tool_id}>
+                                            {tool.toolname}
+                                        </option>
+                                    ))}
                             </select>
                         </div>
 
@@ -139,11 +151,13 @@ function Maintenance() {
                             >
                                 <option value="" disabled>-- Chọn phòng --</option>
 
-                                {rooms.map((room) => (
-                                    <option key={room.room_id} value={room.room_id}>
-                                        {room.roomname}
-                                    </option>
-                                ))}
+                                {rooms
+                                    .filter((room) => room.status === "Hoạt Động")
+                                    .map((room) => (
+                                        <option key={room.room_id} value={room.room_id}>
+                                            {room.roomname}
+                                        </option>
+                                    ))}
                             </select>
                         </div>
                     </>

@@ -112,9 +112,10 @@ function Booking() {
                             <option value="" disabled>-- Chọn phòng --</option>
 
                             {rooms.filter((room) =>
-                                type === "Phòng Máy"
+                                room.status === "Hoạt Động" &&
+                                (type === "Phòng Máy"
                                     ? room.roomtype === "Phòng Máy"
-                                    : room.roomtype === "Phòng Thư Viện"
+                                    : room.roomtype === "Phòng Thư Viện")
                             ).map((room) => (
                                 <option key={room.room_id} value={room.room_id}>
                                     {room.roomname}
@@ -131,11 +132,13 @@ function Booking() {
                         >
                             <option value="" disabled>-- Chọn thiết bị --</option>
 
-                            {tools.map((tool) => (
-                                <option key={tool.tool_id} value={tool.tool_id}>
-                                    {tool.toolname}
-                                </option>
-                            ))}
+                            {tools
+                                .filter((tool) => tool.status === "Hoạt Động")
+                                .map((tool) => (
+                                    <option key={tool.tool_id} value={tool.tool_id}>
+                                        {tool.toolname}
+                                    </option>
+                                ))}
                         </select>
                     </div>
                 ) : ""}
