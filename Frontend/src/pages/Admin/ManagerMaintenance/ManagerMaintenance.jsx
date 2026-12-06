@@ -60,7 +60,7 @@ function ManagerMaintenance() {
                     message={`Bạn Có Chắc Chắn Muốn Xóa Đề Xuất Bảo Trì Này Không ?`}
                     onClose={closeConfirm}
                     onConfirm={async () => {
-                        await deleteMaintenances(selectedRemove.user_id);
+                        await deleteMaintenances(selectedRemove.maintenance_id);
                         showNotification("Xóa Sự Cố Thành Công !", "success");
 
                         closeConfirm();

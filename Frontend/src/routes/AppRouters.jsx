@@ -20,6 +20,8 @@ import Report from "../pages/Users/Report/Report.jsx";
 import RoomTool from "../pages/Users/RoomTool/RoomTool.jsx";
 import History from "../pages/Users/History/History.jsx";
 
+import Maintenance from "../pages/Users/Maintenance/Maintenance.jsx";
+
 function AppRouters() {
     return (
         <Routes>
@@ -69,6 +71,8 @@ function AppRouters() {
                     <ManagerMaintenance />
                 </MainLayoutAdmin>
             } />
+
+
 
             <Route path="/user" element={
                 <MainLayoutUser>
@@ -129,6 +133,16 @@ function AppRouters() {
                     <History />
                 </MainLayoutUser>
             } />
+
+
+
+            <Route path="/user/maintenance" element={
+                <MainLayoutUser>
+                    <Maintenance />
+                </MainLayoutUser>
+            } />
+
+
 
         </Routes>
     )

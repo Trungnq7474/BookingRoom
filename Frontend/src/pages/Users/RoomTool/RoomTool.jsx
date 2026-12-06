@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
+import { AuthContext } from "../../../contexts/AuthContext.js";
 import PageTitle from "../../../components/PageTitle/PageTitle.jsx";
 import RoomToolDetail from "./RoomToolDetail/RoomToolDetail.jsx";
 import "./RoomTool.css";
@@ -8,6 +9,8 @@ import useTools from "../../../hooks/useTools.js";
 import commonImages from "../../../utils/commonImages.js";
 
 function RoomTool() {
+
+    const { user } = useContext(AuthContext);
 
     const { showDetail, setShowDetail, selectedDetail, setSelectedDetail } = useDetail();
 
@@ -27,8 +30,16 @@ function RoomTool() {
             <div className="room-tool-user">
 
                 <PageTitle
-                    title="Danh Sách Phòng Và Thiết Bị"
-                    description="Xem thông tin danh sách các phòng và thiết bị."
+                    title={
+                        user?.role === "Nhân Viên Kỹ Thuật"
+                            ? "Danh Sách Phòng Và Thiết Bị, Bảo Trì"
+                            : "Danh Sách Phòng Và Thiết Bị"
+                    }
+                    description={
+                        user?.role === "Nhân Viên Kỹ Thuật"
+                            ? "Xem Chi Tiết Danh Sách Các Phòng Và Thiết Bị, Bảo Trì."
+                            : "Xem Chi Tiết Danh Sách Các Phòng Và Thiết Bị."
+                    }
                 />
 
                 <div className="room-tool-section">

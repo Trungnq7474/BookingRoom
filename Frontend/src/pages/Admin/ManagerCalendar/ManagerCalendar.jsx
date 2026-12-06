@@ -26,7 +26,6 @@ function ManagerCalendar() {
 
     const { showNotification } = useContext(NotificationContext);
 
-
     return (
         <>
             <CalendarTitle
@@ -61,7 +60,7 @@ function ManagerCalendar() {
                     message={`Bạn Có Chắc Chắn Muốn Xóa Đăng Ký Này Không ?`}
                     onClose={closeConfirm}
                     onConfirm={async () => {
-                        await deleteBookings(selectedRemove.user_id);
+                        await deleteBookings(selectedRemove.booking_id);
                         showNotification("Xóa Đăng Ký Thành Công !", "success");
 
                         closeConfirm();

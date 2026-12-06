@@ -65,7 +65,7 @@ function ManagerProblem() {
                     message={`Bạn Có Chắc Chắn Muốn Xóa Sự Cố Này Không ?`}
                     onClose={closeConfirm}
                     onConfirm={async () => {
-                        await deleteIncidents(selectedRemove.user_id);
+                        await deleteIncidents(selectedRemove.incident_id);
                         showNotification("Xóa Sự Cố Thành Công !", "success");
 
                         closeConfirm();

@@ -32,6 +32,63 @@ const getMaintenance = async (req, res) => {
     }
 };
 
+const addMaintenance = async (req, res) => {
+    try {
+        const {
+            user_id,
+            maintenance_target,
+            tool_id,
+            room_id,
+            maintenance_type,
+            description
+        } = req.body; 
+
+        let image = req.file ? `/uploads/${req.file.filename}` : null;
+
+        if (!image) {
+            if (maintenance_target === "Thiết Bị") {
+                const [result] = await db.promise().query(
+                    "SELECT image FROM tools WHERE tool_id = ?",
+                    [tool_id]
+                );
+
+                image = result[0]?.image || null;
+            }
+
+            else {
+                const [result] = await db.promise().query(
+                    "SELECT image FROM rooms WHERE room_id = ?",
+                    [room_id]
+                );
+
+                image = result[0]?.image || null;
+            }
+        }
+
+        await db.promise().query(
+            `INSERT INTO maintenances
+            (user_id, maintenance_target, tool_id, room_id,
+            maintenance_type, image, description)
+            VALUES (?, ?, ?, ?, ?, ?, ?)`,
+            [
+                user_id,
+                maintenance_target,
+                tool_id || null,
+                room_id,
+                maintenance_type,
+                image,
+                description
+            ]
+        );
+
+        res.json({ message: "Gửi Đề Xuất Bảo Trì Thành Công !" });
+    }
+
+    catch (err) {
+        res.send(err.message);
+    }
+};
+
 const approveMaintenance = async (req, res) => {
     try {
         const { maintenance_id } = req.params;
@@ -88,4 +145,4 @@ const rejectMaintenance = async (req, res) => {
     }
 };
 
-module.exports = { getMaintenance, approveMaintenance, deleteMaintenance, rejectMaintenance };
+module.exports = { getMaintenance, addMaintenance, approveMaintenance, deleteMaintenance, rejectMaintenance };

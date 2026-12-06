@@ -5,6 +5,12 @@ export const getMaintenance = () => {
     return axios.get(`${API}/maintenances`);
 };
 
+export const addMaintenance = (data) => {
+    return axios.post(`${API}/maintenances`, data, {
+        withCredentials: true
+    });
+};
+
 export const approveMaintenance = (maintenance_id) => {
     return axios.put(`${API}/maintenances/${maintenance_id}`, {
         status: "Đã Duyệt"

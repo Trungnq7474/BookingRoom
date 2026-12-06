@@ -1,21 +1,37 @@
+import { useContext } from "react";
+import { NotificationContext } from "../../../../contexts/NotificationContext.js";
 import DetailModal from "../../../../components/DetailModal/DetailModal.jsx";
-
+import commonImages from "../../../../utils/commonImages.js";
 
 function MaintenanceDetail({ onClose, maintenance, onApprove, onReject }) {
+
+    const { showNotification } = useContext(NotificationContext);
+
+    const handleApprove = async () => {
+        await onApprove(maintenance?.maintenance_id);
+        showNotification("Duyệt Đề Xuất Thành Công !", "success");
+    };
+
+    const handleReject = async () => {
+        await onReject(maintenance?.maintenance_id);
+        showNotification("Từ Chối Đề Xuất Thành Công !", "success")
+    };
+
     return (
         <>
             <DetailModal
                 onClose={onClose}
-                image={maintenance?.image?.startsWith("/uploads/")
-                    ? `http://localhost:5000${maintenance.image}`
-                    : maintenance?.image
+                image={
+                    maintenance?.image?.startsWith("/uploads/")
+                        ? `http://localhost:5000${maintenance.image}`
+                    : commonImages[maintenance?.image] 
                 }
                 status={maintenance?.status}
                 name={maintenance?.name}
                 title="Thông Tin Đề Xuất Bảo Trì"
                 showButtons={true}
-                onApprove={() => onApprove(maintenance?.maintenance_id)}
-                onReject={() => onReject(maintenance?.maintenance_id)}
+                onApprove={handleApprove}
+                onReject={handleReject}
                 statusClass={
                     maintenance?.status === "Chờ Duyệt"
                     ? "pending-status"

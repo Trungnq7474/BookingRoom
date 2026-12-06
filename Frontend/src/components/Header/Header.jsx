@@ -57,7 +57,13 @@ function Header() {
 
                         {user?.user_code ? (
                             <span className="header-user-code">
-                                {user?.role === "Sinh Viên" ? "MSSV" : "MSGV"}: {user?.user_code}
+                                {
+                                    user?.role === "Sinh Viên" ? "MSSV" 
+                                    : user?.role ==="Giảng Viên" ? "MSGV"
+                                    : user?.role === "Nhân Viên Kỹ Thuật" ? "MSNVKT"
+                                    : ""
+                                }
+                                : {user?.user_code}
                             </span>
                         ) : ""}
 

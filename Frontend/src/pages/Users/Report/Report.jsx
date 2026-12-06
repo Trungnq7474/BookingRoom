@@ -58,7 +58,7 @@ function Report() {
         <div className="report-user">
             <PageTitle
                 title="Báo Cáo Sự Cố"
-                description="Thông báo phòng hoặc thiết bị gặp sự cố để được hỗ trợ."
+                description="Gửi Báo Cáo Khi Gặp Sự Cố Về Phòng Hoặc Thiết Bị."
             />
 
             <UserForm

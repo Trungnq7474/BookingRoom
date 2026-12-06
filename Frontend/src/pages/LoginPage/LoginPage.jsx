@@ -25,12 +25,8 @@ function LoginPage() {
                 navigate("/admin");
             }
             
-            else if (res.user.role === "Sinh Viên" || res.user.role === "Giảng Viên") {
+            else if (res.user.role === "Sinh Viên" || res.user.role === "Giảng Viên" || res.user.role === "Nhân Viên Kỹ Thuật") {
                 navigate("/user");
-            }
-    
-            else if (res.user.role === "Nhân Viên Kỹ Thuật") {
-                navigate("/technician");
             }
         }
         else {

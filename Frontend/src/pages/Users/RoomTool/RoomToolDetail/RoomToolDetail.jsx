@@ -1,12 +1,17 @@
 import { useNavigate } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "../../../../contexts/AuthContext.js";
 import DetailPage from "../../../../components/DetailPage/DetailPage.jsx";
 import commonImages from "../../../../utils/commonImages.js";
 
 function RoomToolDetail({ item, type, onClose }) {
 
     const navigate = useNavigate();
+    const { user } = useContext(AuthContext);
 
     const isRoom = type === "room";
+    const isServer = item?.roomname?.includes("Server");
+    const isTechnician = user?.role === "Nhân Viên Kỹ Thuật";
 
     const handleBooking = () => {
         navigate("/user/booking", {
@@ -16,6 +21,9 @@ function RoomToolDetail({ item, type, onClose }) {
                 tool_id: isRoom ? "" : item?.tool_id
             }
         });
+    };
+
+    const handleMaintenance = () => {
     };
 
     return (
@@ -34,7 +42,24 @@ function RoomToolDetail({ item, type, onClose }) {
                 ? "active"
                 : "maintenance"}
             onClose={onClose}
-            onBooking={handleBooking}
+            onBooking={
+                isTechnician
+                    ? handleMaintenance
+                    : isServer
+                        ? null
+                        : handleBooking
+            }
+            bookingText={
+                isTechnician
+                    ? "Đề Xuất Bảo Trì"
+                    : "Đặt Lịch"
+            }
+
+            bookingIcon={
+                isTechnician
+                    ? "fa-solid fa-screwdriver-wrench"
+                    : "fa-solid fa-calendar-check"
+            }
         >
 
             <div className="detail-page-information-item">

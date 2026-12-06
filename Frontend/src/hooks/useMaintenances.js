@@ -1,16 +1,33 @@
-import { useState, useEffect } from "react";
-import { getMaintenance, approveMaintenance, deleteMaintenance, rejectMaintenance } from "../services/maintenancesService.js";
+import { useState, useEffect, useContext } from "react";
+import {
+    getMaintenance,
+    addMaintenance,
+    approveMaintenance,
+    deleteMaintenance,
+    rejectMaintenance
+} from "../services/maintenancesService.js";
+
+import { NotificationContext } from "../contexts/NotificationContext.js";
 
 function useMaintenances() {
+
     const [maintenances, setMaintenances] = useState([]);
+
+    const [type, setType] = useState("");
+    const [selectedRoom, setSelectedRoom] = useState("");
+    const [selectedTool, setSelectedTool] = useState("");
+    const [maintenanceType, setMaintenanceType] = useState("");
+    const [reason, setReason] = useState("");
+    const [image, setImage] = useState(null);
+
+    const { showNotification } = useContext(NotificationContext);
 
     useEffect(() => {
         const getMaintenances = async () => {
             try {
                 const res = await getMaintenance();
                 setMaintenances(res.data);
-            } 
-            
+            }
             catch (err) {
                 console.log(err);
             }
@@ -19,14 +36,31 @@ function useMaintenances() {
         getMaintenances();
     }, []);
 
+    const addMaintenances = async (data) => {
+        try {
+            await addMaintenance(data);
+
+            showNotification("Gửi Đề Xuất Bảo Trì Thành Công !", "success");
+
+            setType("");
+            setSelectedRoom("");
+            setSelectedTool("");
+            setMaintenanceType("");
+            setReason("");
+            setImage(null);
+        }
+        catch (err) {
+            console.log(err);
+        }
+    };
+
     const approveMaintenances = async (maintenance_id) => {
         try {
             await approveMaintenance(maintenance_id);
-    
+
             const res = await getMaintenance();
             setMaintenances(res.data);
         }
-    
         catch (err) {
             console.log(err);
         }
@@ -35,11 +69,10 @@ function useMaintenances() {
     const deleteMaintenances = async (maintenance_id) => {
         try {
             await deleteMaintenance(maintenance_id);
-    
+
             const res = await getMaintenance();
             setMaintenances(res.data);
         }
-    
         catch (err) {
             console.log(err);
         }
@@ -48,18 +81,30 @@ function useMaintenances() {
     const rejectMaintenances = async (maintenance_id) => {
         try {
             await rejectMaintenance(maintenance_id);
-    
+
             const res = await getMaintenance();
             setMaintenances(res.data);
         }
-    
         catch (err) {
             console.log(err);
         }
     };
-    
 
-    return { maintenances, approveMaintenances, deleteMaintenances, rejectMaintenances };
+    return {
+        maintenances,
+
+        type, setType,
+        selectedRoom, setSelectedRoom,
+        selectedTool, setSelectedTool,
+        maintenanceType, setMaintenanceType,
+        reason, setReason,
+        image, setImage,
+
+        addMaintenances,
+        approveMaintenances,
+        deleteMaintenances,
+        rejectMaintenances
+    };
 }
 
 export default useMaintenances;

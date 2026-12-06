@@ -9,7 +9,7 @@ function Profile() {
 
             <PageTitle
                 title="Thông Tin Cá Nhân"
-                description="Xem và quản lý thông tin tài khoản của bạn."
+                description="Xem Và Quản Lý Thông Tin Tài Khoản Cá Nhân."
             />
 
             <div className="profile-container">
