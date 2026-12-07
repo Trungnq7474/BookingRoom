@@ -78,7 +78,7 @@ function Home() {
                             <p>Xem chi tiết danh sách các phòng và thiết bị, bảo trì.</p>
                         </Link>
 
-                        <Link to="/user/technician" className="home-user-card">
+                        <Link to="/user/incident" className="home-user-card">
                             <div className="home-user-icon">
                                 <i className="fa-solid fa-toolbox"></i>
                             </div>

@@ -99,4 +99,23 @@ const addIncident = async (req, res) => {
     }
 };
 
-module.exports = { getIncident, deleteIncident, assignIncident, addIncident };
+const receiveIncident = async (req, res) => {
+    try {
+        const { incident_id } = req.params;
+        
+        await db.promise().query(
+            `UPDATE incidents
+            SET status = "Đã Tiếp Nhận"
+            WHERE incident_id = ?`,
+            [incident_id]
+        );
+
+        res.json({ message: "Tiếp Nhận Sự Cố Thành Công !" });
+    }
+
+    catch (err) {
+        res.send(err.message);
+    }
+};
+
+module.exports = { getIncident, deleteIncident, assignIncident, addIncident, receiveIncident };

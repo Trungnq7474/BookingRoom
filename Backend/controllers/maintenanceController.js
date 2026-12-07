@@ -94,46 +94,12 @@ const approveMaintenance = async (req, res) => {
     try {
         const { maintenance_id } = req.params;
 
-        const [result] = await db.promise().query(
-            `SELECT maintenance_target, tool_id, room_id
-            FROM maintenances
-            WHERE maintenance_id = ?`,
-            [maintenance_id]
-        );
-
-        const { maintenance_target, tool_id, room_id } = result[0];
-
         await db.promise().query(
-            `UPDATE maintenances SET
-            status = "Đã Duyệt"
+            `UPDATE maintenances
+            SET status = "Đã Duyệt"
             WHERE maintenance_id = ?`,
             [maintenance_id]
         );
-
-        if (maintenance_target === "Thiết Bị") {
-            const [room] = await db.promise().query(
-                `SELECT roomname FROM rooms
-                WHERE room_id = ?`,
-                [room_id]
-            );
-
-            if (room[0]?.roomname === "Phòng Server - H005") {
-                await db.promise().query(
-                    `UPDATE tools
-                    SET status = "Bảo Trì"
-                    WHERE tool_id = ?`,
-                    [tool_id]
-                );
-            }
-        }
-        else {
-            await db.promise().query(
-                `UPDATE rooms
-                SET status = "Bảo Trì"
-                WHERE room_id = ?`,
-                [room_id]
-            );
-        }
 
         res.json({ message: "Duyệt Đề Xuất Bảo Trì Thành Công !" });
     }

@@ -21,6 +21,7 @@ import RoomTool from "../pages/Users/RoomTool/RoomTool.jsx";
 import History from "../pages/Users/History/History.jsx";
 
 import Maintenance from "../pages/Users/Maintenance/Maintenance.jsx";
+import Incident from "../pages/Users/Incident/Incident.jsx";
 
 function AppRouters() {
     return (
@@ -139,6 +140,12 @@ function AppRouters() {
             <Route path="/user/maintenance" element={
                 <MainLayoutUser>
                     <Maintenance />
+                </MainLayoutUser>
+            } />
+
+            <Route path="/user/incident" element={
+                <MainLayoutUser>
+                    <Incident />
                 </MainLayoutUser>
             } />
 

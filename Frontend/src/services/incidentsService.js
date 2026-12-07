@@ -18,3 +18,7 @@ export const assignIncident = (incident_id, employment) => {
 export const addIncident = (data) => {
     return axios.post(`${API}/incidents`, data);
 };
+
+export const receiveIncident = (incident_id) => {
+    return axios.put(`${API}/incidents/${incident_id}/receive`);
+};

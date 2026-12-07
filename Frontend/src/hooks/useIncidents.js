@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getIncident, deleteIncident, assignIncident } from "../services/incidentsService.js";
+import { getIncident, deleteIncident, assignIncident, receiveIncident } from "../services/incidentsService.js";
 
 function useIncidents() {
     const [incidents, setIncidents] = useState([]);
@@ -16,7 +16,12 @@ function useIncidents() {
             }
         };
 
-        getIncidents();
+        const interval = setInterval(() => {
+            getIncidents();  
+        }, 100);
+
+        return () => clearInterval(interval);
+
     }, []);
 
     const deleteIncidents = async (incident_id) => {
@@ -46,7 +51,20 @@ function useIncidents() {
         }
     };
 
-    return { incidents, deleteIncidents, assignIncidents };
+    const receiveIncidents = async (incident_id) => {
+        try {
+            await receiveIncident(incident_id);
+
+            const res = await getIncident();
+            setIncidents(res.data);
+        }
+
+        catch (err) {
+            console.log(err);
+        }
+    };
+
+    return { incidents, deleteIncidents, assignIncidents, receiveIncidents };
 }
 
 export default useIncidents;
