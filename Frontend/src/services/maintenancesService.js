@@ -24,3 +24,7 @@ export const deleteMaintenance = (maintenance_id) => {
 export const rejectMaintenance = (maintenance_id) => {
     return axios.put(`${API}/maintenances/${maintenance_id}/reject`);
 };
+
+export const updateMaintenance = (maintenance_id, data) => {
+    return axios.put(`${API}/maintenances/${maintenance_id}/update`, data);
+};

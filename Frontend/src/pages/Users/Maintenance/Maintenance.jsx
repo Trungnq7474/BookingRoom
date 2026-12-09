@@ -65,7 +65,7 @@ function Maintenance() {
 
             <PageTitle
                 title="Đề Xuất Bảo Trì"
-                description="Điền Form Thông Tin Để Đề Xuất Bảo Trì."
+                description="Điền Form Thông Tin Để Đề Xuất Bảo Trì"
             />
 
             <UserForm
@@ -174,13 +174,21 @@ function Maintenance() {
                 </div>
 
                 <div className="user-form-group user-form-full">
-                    <label>Hình Ảnh Minh Họa (Nếu Có)</label>
-                    <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => setImage(e.target.files[0])}
-                    />
-                    <small>Tối đa 1 ảnh</small>
+                    <label>Hình Ảnh Minh Họa (Tối đa 1 ảnh, Nếu có)</label>
+
+                    <label className="user-upload-group">
+                        <i className="fa-solid fa-cloud-arrow-up"></i>
+
+                        <span>Chọn hình ảnh minh chứng</span>
+
+                            <small>Hỗ trợ JPG, PNG,...</small>
+
+                            <input
+                                type="file"
+                                accept="image/*"
+                                onChange={(e) => setImage(e.target.files[0])}
+                            />
+                    </label>
                 </div>
 
             </UserForm>

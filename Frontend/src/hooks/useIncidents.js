@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { getIncident, deleteIncident, assignIncident, receiveIncident } from "../services/incidentsService.js";
+import { getIncident, deleteIncident, assignIncident, receiveIncident, updateIncident } from "../services/incidentsService.js";
 
 function useIncidents() {
     const [incidents, setIncidents] = useState([]);
@@ -64,7 +64,21 @@ function useIncidents() {
         }
     };
 
-    return { incidents, deleteIncidents, assignIncidents, receiveIncidents };
+    const updateIncidents = async (incident_id, data) => {
+        try {
+            await updateIncident(incident_id, data);
+
+            const res = await getIncident();
+            setIncidents(res.data);
+        }
+
+        catch (err) {
+            console.log(err);
+        }
+        
+    };
+
+    return { incidents, deleteIncidents, assignIncidents, receiveIncidents, updateIncidents };
 }
 
 export default useIncidents;

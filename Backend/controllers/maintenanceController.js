@@ -146,4 +146,37 @@ const rejectMaintenance = async (req, res) => {
     }
 };
 
-module.exports = { getMaintenance, addMaintenance, approveMaintenance, deleteMaintenance, rejectMaintenance };
+const updateMaintenance = async (req, res) => {
+    try {
+        const { maintenance_id } = req.params;
+        const { status, progress_description, solution_description } = req.body;
+
+        const image = req.file ? `/uploads/${req.file.filename}` : null;
+
+        if (status === "Bảo Trì") {
+            await db.promise().query(
+                `UPDATE maintenances SET
+                    status = ?, progress_description = ?, progress_image = COALESCE(?, progress_image), progress_time = NOW()
+                WHERE maintenance_id = ?`,
+                [status, progress_description, image, maintenance_id]
+            );
+        }
+
+        else if (status === "Đã Hoàn Thành") {
+            await db.promise().query(
+                `UPDATE maintenances SET
+                    status = ?, solution_description = ?, solution_image = COALESCE(?, solution_image), completion_time = NOW()
+                WHERE maintenance_id = ?`,
+                [status, solution_description, image, maintenance_id]
+            );
+        }
+
+        res.json({ message: "Cập Nhật Tiến Độ Bảo Trì Thành Công !" });
+    }
+
+    catch (err) {
+        res.send(err.message);
+    }
+};
+
+module.exports = { getMaintenance, addMaintenance, approveMaintenance, deleteMaintenance, rejectMaintenance, updateMaintenance };

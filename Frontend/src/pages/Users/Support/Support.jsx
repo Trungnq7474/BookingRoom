@@ -9,7 +9,7 @@ function Support() {
 
             <PageTitle
                 title="Trợ Giúp"
-                description="Giải Đáp Thắc Mắc Và Hỗ Trợ Khi Sử Dụng Hệ Thống."
+                description="Giải Đáp Thắc Mắc Và Hỗ Trợ Khi Sử Dụng Hệ Thống"
             />
 
             <SupportQues />

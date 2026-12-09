@@ -1,0 +1,114 @@
+.process-work {
+    width: 100%;
+}
+
+.process-work-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 200px;
+}
+
+.process-work-filter button {
+    padding: 10px 20px;
+    border: 1px solid #dce5e5;
+    border-radius: 7px;
+    background: white;
+    color: #777;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.process-work-filter button:hover,
+.process-work-filter button.active {
+    background: #078b8e;
+    border-color: #078b8e;
+    color: white;
+    transition: 0.3s ease-in-out;
+}
+
+.process-work-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.process-work-card {
+    background: white;
+    margin: auto;
+    padding: 22px 25px;
+    width: 1050px;
+    border-radius: 12px;
+    border: 1px solid #e5eaea;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.process-work-card i {
+    color: #078b8e;
+    font-size: 22px;
+}
+
+.process-work-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+    border-color: #078b8e;
+}
+
+.process-work-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.process-work-header h2 {
+    color: #078b8e;
+}
+
+.process-work-status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 17px;
+    font-weight: bold;
+    color: white;
+}
+
+.process-work-status.pendingg {
+    background: #36c000;
+}
+
+.process-work-status.received {
+    background: #657765;
+}
+
+.process-work-status.active {
+    background: #1900ff;
+}
+
+.process-work-status.completed {
+    background: #26964b;
+}
+
+.process-work-status i {
+    font-size: 17px;
+    color: white;
+}
+
+.process-work-card h3 {
+    color: #078b8e;
+    font-size: 20px;
+    margin: 0 0 25px;
+}
+
+.process-work-card p {
+    color: #777;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 17px;
+    margin: 18px 0;
+}

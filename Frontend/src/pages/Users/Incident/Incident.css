@@ -2,6 +2,32 @@
     width: 100%;
 }
 
+.incident-work-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 200px;
+}
+
+.incident-work-filter button {
+    padding: 10px 20px;
+    border: 1px solid #dce5e5;
+    border-radius: 7px;
+    background: white;
+    color: #777;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.incident-work-filter button:hover,
+.incident-work-filter button.active {
+    background: #078b8e;
+    border-color: #078b8e;
+    color: white;
+    transition: 0.3s ease-in-out;
+}
+
 .incident-work-list {
     display: flex;
     flex-direction: column;
@@ -44,12 +70,27 @@
 
 .incident-work-status {
     display: inline-block;
-    background: #36c000;
     padding: 7px 13px;
     border-radius: 20px;
     font-size: 17px;
     font-weight: bold;
     color: white;
+}
+
+.incident-work-status.pendingg {
+    background: #36c000;
+}
+
+.incident-work-status.received {
+    background: #657765;
+}
+
+.incident-work-status.active {
+    background: #1900ff;
+}
+
+.incident-work-status.completed {
+    background: #26964b;
 }
 
 .incident-work-status i {

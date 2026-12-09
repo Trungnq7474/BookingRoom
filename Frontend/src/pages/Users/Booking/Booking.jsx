@@ -75,7 +75,7 @@ function Booking() {
         <div className="booking-user">
             <PageTitle
                 title="Đăng Ký Phòng Và Thiết Bị"
-                description="Điền thông tin để đăng ký sử dụng phòng hoặc thiết bị."
+                description="Đăng Ký Các Phòng Máy, Phòng Thư Viện Hoặc Các Thiết Bị"
             />
 
             <UserForm

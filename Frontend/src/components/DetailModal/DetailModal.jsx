@@ -1,6 +1,20 @@
 import "./DetailModal.css";
 
-function DetailModal({ onClose, image, status, name, title, statusIcon, information, registration, showButtons = false, statusClass, onApprove, onReject }) {
+function DetailModal({
+    onClose,
+    image,
+    status,
+    name,
+    title,
+    statusIcon,
+    information,
+    registration,
+    extraContent,
+    showButtons = false,
+    statusClass,
+    onApprove,
+    onReject
+}) {
     return (
         <>
             <div className="detail-overlay">
@@ -43,6 +57,8 @@ function DetailModal({ onClose, image, status, name, title, statusIcon, informat
                             </div>
                         </div>
 
+                        {extraContent}
+
                         {showButtons && status === "Chờ Duyệt" ? (
                             <div className="detail-buttons">
 
@@ -51,7 +67,7 @@ function DetailModal({ onClose, image, status, name, title, statusIcon, informat
                                     Duyệt
                                 </button>
 
-                                <button onClick={onReject}> 
+                                <button onClick={onReject}>
                                     <i className="fa-solid fa-xmark"></i>
                                     Từ Chối
                                 </button>

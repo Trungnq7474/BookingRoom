@@ -9,7 +9,8 @@ function DetailInformation({
     statusIcon,
     statusClass,
     information,
-    registration
+    registration,
+    extraContent
 }) {
     return (
         <div className="detail-information-overlay">
@@ -48,6 +49,8 @@ function DetailInformation({
                         </div>
 
                     </div>
+
+                    {extraContent}
 
                     <div className="detail-information-buttons">
                         <button

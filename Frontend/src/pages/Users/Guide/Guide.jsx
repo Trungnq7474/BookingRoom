@@ -17,8 +17,8 @@ function Guide() {
                     }
                     description={
                         user?.role === "Nhân Viên Kỹ Thuật"
-                            ? "Xem Hướng Dẫn Cách Tiếp Nhận Sự Cố Và Cập Nhật Tiến Độ."
-                            : "Xem Hướng Đẫn Cách Đăng Ký Phòng Và Thiết Bị."
+                            ? "Xem Hướng Dẫn Cách Tiếp Nhận Sự Cố Và Cập Nhật Tiến Độ"
+                            : "Xem Hướng Đẫn Cách Đăng Ký Phòng Và Thiết Bị"
                     }
                 />
 

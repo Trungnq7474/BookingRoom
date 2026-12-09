@@ -42,7 +42,7 @@ function MaintenanceTable({ onView, onDelete, data }) {
                         : value === "Đã Từ Chối"
                         ? "fa-solid fa-circle-xmark"
                         : value === "Bảo Trì"
-                        ? "fa-solid fa-gear"
+                        ? "fa-solid fa-wrench"
                         : "fa-solid fa-square-check"
                     }></i>
                     {value}

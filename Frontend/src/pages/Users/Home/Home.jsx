@@ -19,8 +19,8 @@ function Home() {
                 }
                 description={
                     user?.role === "Nhân Viên Kỹ Thuật"
-                        ? "Hệ Thống Quản Lý Công Việc Sự Cố, Sửa Chữa Và Bảo Trì."
-                        : "Hệ Thống Đăng Ký Phòng Học Và Thiết Bị."
+                        ? "Hệ Thống Quản Lý Công Việc Sự Cố, Sửa Chữa Và Bảo Trì"
+                        : "Hệ Thống Đăng Ký Phòng Học Và Thiết Bị"
                 }
             />
 
@@ -86,7 +86,7 @@ function Home() {
                             <p>Xem và tiếp nhận các công việc sự cố được phân công.</p>
                         </Link>
 
-                        <Link to="/user/calendar" className="home-user-card">
+                        <Link to="/user/update" className="home-user-card">
                             <div className="home-user-icon">
                                 <i className="fa-solid fa-rotate"></i>
                             </div>

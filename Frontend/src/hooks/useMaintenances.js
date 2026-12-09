@@ -4,7 +4,8 @@ import {
     addMaintenance,
     approveMaintenance,
     deleteMaintenance,
-    rejectMaintenance
+    rejectMaintenance,
+    updateMaintenance
 } from "../services/maintenancesService.js";
 
 import { NotificationContext } from "../contexts/NotificationContext.js";
@@ -91,6 +92,19 @@ function useMaintenances(maintenanceData) {
         }
     };
 
+    const updateMaintenances = async (maintenance_id, data) => {
+        try {
+            await updateMaintenance(maintenance_id, data);
+
+            const res = await getMaintenance();
+            setMaintenances(res.data)
+        }
+
+        catch (err) {
+            console.log(err);
+        }
+    };
+
     return {
         maintenances,
 
@@ -104,7 +118,8 @@ function useMaintenances(maintenanceData) {
         addMaintenances,
         approveMaintenances,
         deleteMaintenances,
-        rejectMaintenances
+        rejectMaintenances,
+        updateMaintenances
     };
 }
 

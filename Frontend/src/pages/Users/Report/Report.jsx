@@ -58,7 +58,7 @@ function Report() {
         <div className="report-user">
             <PageTitle
                 title="Báo Cáo Sự Cố"
-                description="Gửi Báo Cáo Khi Gặp Sự Cố Về Phòng Hoặc Thiết Bị."
+                description="Gửi Báo Cáo Khi Gặp Sự Cố Về Phòng Hoặc Thiết Bị"
             />
 
             <UserForm
@@ -146,14 +146,23 @@ function Report() {
                 </div>
 
                 <div className="user-form-group user-form-full">
-                    <label>Hình Ảnh Minh Họa</label>
-                    <input
-                        type="file"
-                        accept="image/*"
-                        onChange={(e) => setImage(e.target.files[0])}
-                    />
-                    <p>Tối đa 1 ảnh.</p>
+                    <label>Hình Ảnh Minh Họa (Tối Đa 1 ảnh)</label>
+
+                    <label className="user-upload-group">
+                        <i className="fa-solid fa-cloud-arrow-up"></i>
+
+                        <span>Chọn hình ảnh minh chứng</span>
+
+                            <small>Hỗ trợ JPG, PNG,...</small>
+
+                            <input
+                                type="file"
+                                accept="image/*"
+                                onChange={(e) => setImage(e.target.files[0])}
+                            />
+                    </label>
                 </div>
+
             </UserForm>
         </div>
     );

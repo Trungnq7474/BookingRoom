@@ -3,7 +3,7 @@ const router = express.Router();
 const multer = require("multer");
 const path = require("path");
 
-const { getIncident, deleteIncident, assignIncident, addIncident, receiveIncident } = require("../controllers/incidentController.js");
+const { getIncident, deleteIncident, assignIncident, addIncident, receiveIncident, updateIncident } = require("../controllers/incidentController.js");
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
@@ -22,5 +22,6 @@ router.delete("/:incident_id", deleteIncident);
 router.put("/:incident_id", assignIncident);
 router.post("/", upload.single("image"), addIncident);
 router.put("/:incident_id/receive", receiveIncident);
+router.put("/:incident_id/update", upload.single("image"), updateIncident);
 
 module.exports = router;

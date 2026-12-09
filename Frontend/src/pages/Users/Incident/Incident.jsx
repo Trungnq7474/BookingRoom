@@ -1,21 +1,29 @@
 import { useContext } from "react";
 import { AuthContext } from "../../../contexts/AuthContext.js";
+import { NotificationContext } from "../../../contexts/NotificationContext.js";
 import PageTitle from "../../../components/PageTitle/PageTitle.jsx";
-import IncidentDetail from "./IncidentDetail/IncidentDetail.jsx";
+import IncidentDetail from "../Incident/IncidentDetail/IncidentDetail.jsx";
 import useDetail from "../../../hooks/useDetail.js";
 import useIncidents from "../../../hooks/useIncidents.js";
-import "./Incident.css";
+import "../Incident/Incident.css";
 
-function Incident() {
+function ReceiveIncident() {
 
     const { user } = useContext(AuthContext);
+    const { showNotification } = useContext(NotificationContext);
+
     const { incidents, receiveIncidents } = useIncidents();
 
-    const { showDetail, setShowDetail, selectedDetail, setSelectedDetail } = useDetail();
+    const {
+        showDetail,
+        setShowDetail,
+        selectedDetail,
+        setSelectedDetail
+    } = useDetail();
 
     const myIncidents = incidents.filter((item) =>
-        Number(item.employment) === Number(user?.user_id) &&
-        item.status === "Chờ Tiếp Nhận"
+        Number(item?.employment) === Number(user?.user_id) &&
+        item?.status === "Chờ Tiếp Nhận"
     );
 
     const handleView = (item) => {
@@ -23,12 +31,18 @@ function Incident() {
         setShowDetail(true);
     };
 
+    const handleReceive = async (incident_id) => {
+        await receiveIncidents(incident_id);
+
+        showNotification("Tiếp Nhận Sự Cố Thành Công !", "success");
+    };
+
     return (
         <div className="incident-work">
 
             <PageTitle
                 title="Công Việc Sự Cố Kỹ Thuật"
-                description="Xem Và Tiếp Nhận Các Công Việc Sự Cố Được Phân Công."
+                description="Xem Và Tiếp Nhận Các Công Việc Sự Cố Được Phân Công"
             />
 
             <div className="incident-work-list">
@@ -42,16 +56,18 @@ function Incident() {
                     >
 
                         <div className="incident-work-header">
+
                             <h2>
                                 Sự Cố #SC - 00{item?.incident_id}
                             </h2>
 
-                            <span className="incident-work-status">
+                            <span className="incident-work-status pendingg">
                                 <i className="fa-solid fa-business-time"></i> {item?.status}
                             </span>
+
                         </div>
 
-                        <h3>{item.description}</h3>
+                        <h3>{item?.description}</h3>
 
                         <p>
                             <i className="fa-solid fa-location-dot"></i>
@@ -65,20 +81,21 @@ function Incident() {
 
                         <p>
                             <i className="fa-solid fa-calendar"></i>
-                            Thời Gian Báo Cáo: {new Date(item?.report_time).toLocaleDateString("vi-VN")}
+                            Thời Gian Báo Cáo: {new Date(item?.report_time).toLocaleString("vi-VN")}
                         </p>
 
                         <div className="incident-work-actions">
+
                             <button
                                 className="incident-receive-btn"
-                                onClick={(e) => {
-                                    e.stopPropagation();
-                                    console.log("Mã sự cố:", item.incident_id);
-                                    receiveIncidents(item?.incident_id)
+                                onClick={(event) => {
+                                    event.stopPropagation();
+                                    handleReceive(item?.incident_id);
                                 }}
                             >
                                 Tiếp Nhận
                             </button>
+
                         </div>
 
                     </div>
@@ -87,15 +104,15 @@ function Incident() {
 
             </div>
 
-            {showDetail && selectedDetail ? (
+            {showDetail && selectedDetail && (
                 <IncidentDetail
                     incident={selectedDetail}
                     onClose={() => setShowDetail(false)}
                 />
-            ) : ""}
+            )}
 
         </div>
     );
 }
 
-export default Incident;
+export default ReceiveIncident;

@@ -118,4 +118,48 @@ const receiveIncident = async (req, res) => {
     }
 };
 
-module.exports = { getIncident, deleteIncident, assignIncident, addIncident, receiveIncident };
+const updateIncident = async (req, res) => {
+    try {
+        const { incident_id } = req.params;
+        
+        const { status, process_description, solution_description } = req.body;
+
+        const image = req.file ? `/uploads/${req.file.filename}` : null;
+
+        if(status === "Đang Thực Hiện") {
+            await db.promise().query(
+                `UPDATE incidents
+                SET status = ?, progress_description = ?, progress_image = COALESCE(?, progress_image), progress_time = NOW()
+                WHERE incident_id = ?`,
+                [status, process_description, image, incident_id]
+            );
+
+            return res.json({
+                message: "Cập Nhật Quá Trình Thực Hiện Thành Công !"
+            });
+        }
+
+        if(status === "Đã Hoàn Thành") {
+             await db.promise().query(
+                `UPDATE incidents
+                SET
+                    status = ?,
+                    solution_description = ?,
+                    solution_image = COALESCE(?, solution_image),
+                    completion_time = NOW()
+                WHERE incident_id = ?`,
+                [status, solution_description, image, incident_id]
+            );
+
+            return res.json({
+                message: "Hoàn Thành Xử Lý Sự Cố Thành Công !"
+            });
+        } 
+    }
+
+    catch (err) {
+        res.send(err.message);
+    }
+}; 
+
+module.exports = { getIncident, deleteIncident, assignIncident, addIncident, receiveIncident, updateIncident };

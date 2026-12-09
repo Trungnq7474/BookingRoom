@@ -22,3 +22,7 @@ export const addIncident = (data) => {
 export const receiveIncident = (incident_id) => {
     return axios.put(`${API}/incidents/${incident_id}/receive`);
 };
+
+export const updateIncident = (incident_id, data) => {
+    return axios.put(`${API}/incidents/${incident_id}/update`, data);
+};

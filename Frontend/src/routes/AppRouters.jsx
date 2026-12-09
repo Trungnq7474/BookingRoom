@@ -22,6 +22,7 @@ import History from "../pages/Users/History/History.jsx";
 
 import Maintenance from "../pages/Users/Maintenance/Maintenance.jsx";
 import Incident from "../pages/Users/Incident/Incident.jsx";
+import UpdateProcess from "../pages/Users/UpdateProcess/UpdateProcess.jsx";
 
 function AppRouters() {
     return (
@@ -146,6 +147,12 @@ function AppRouters() {
             <Route path="/user/incident" element={
                 <MainLayoutUser>
                     <Incident />
+                </MainLayoutUser>
+            } />
+
+            <Route path="/user/update" element={
+                <MainLayoutUser>
+                    <UpdateProcess />
                 </MainLayoutUser>
             } />
 

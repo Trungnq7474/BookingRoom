@@ -55,7 +55,7 @@
 .user-form-group textarea {
     width: 100%;
     padding: 12px 13px;
-    border: 1px solid #dce5e5;
+    border: 1px solid #b5cccc;
     border-radius: 7px;
     background: white;
     color: #078b8e;
@@ -63,10 +63,6 @@
     outline: none;
     box-sizing: border-box;
     resize: none;
-}
-
-.user-form-group textarea {
-    border: 1px dashed #cfd0d0;
 }
 
 .user-form-group input:focus,
@@ -78,6 +74,38 @@
 
 .user-form-group textarea::placeholder {
     color: #078b8e;
+}
+
+.user-upload-group {
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 2px dashed #b5cccc;
+    border-radius: 10px;
+    background: white;
+    color: #078b8e;
+    cursor: pointer;
+}
+
+.user-upload-group:hover {
+    border-color: #078b8e;
+    background: #f7ffff;
+}
+
+.user-upload-group i {
+    font-size: 28px;
+}
+
+.user-upload-group small {
+    color: #777;
+    font-weight: bold;
+}
+
+.user-upload-group input {
+    display: none;
 }
 
 .user-form-full {
